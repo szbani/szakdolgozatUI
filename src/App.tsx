@@ -7,7 +7,7 @@ import ClientUI from "./ui/dashboard/client/ClientUI.tsx";
 import ShowCase from "./ui/showcase/ShowCase.tsx";
 import SignInUI from "./ui/Auth/SignIn.tsx";
 import {ThemeProvider} from "@mui/material";
-import MainTheme from "./Themes/MainTheme/MainTheme.ts";
+import MainTheme from "./Themes/MainTheme.ts";
 import CssBaseline from "@mui/material/CssBaseline";
 import AccountTable from "./ui/dashboard/Accounts/AccountTable.tsx";
 

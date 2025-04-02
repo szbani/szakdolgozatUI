@@ -5,7 +5,7 @@ import {AppSnackbar} from "./components/Snackbars.tsx";
 import {useWebSocketContext} from "../../websocket/WebSocketContext.tsx";
 import ResponsiveDrawer from "./components/Sidebar";
 import {ThemeProvider} from "@mui/material";
-import {MainTheme} from "../../Themes/MainTheme/MainTheme.ts";
+import {MainTheme} from "../../Themes/MainTheme.ts";
 import CssBaseline from "@mui/material/CssBaseline";
 
 export default function Dashboard() {

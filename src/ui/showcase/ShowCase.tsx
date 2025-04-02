@@ -54,9 +54,8 @@ const ShowCase = () => {
     const startCountDownTillChange = () => {
         const countDown = setInterval(() => {
             const diff = changeTime.getTime() - now.getTime();
-            // console.log('diff:', diff);
-            // console.log('changeTime:', changeTime);
             now = new Date();
+            console.log("Now:" , now.toLocaleTimeString(), changeTime.toLocaleTimeString());
             console.log("Change:", changeTime.getHours());
             console.log("Time till change:", diff);
             if (diff <= 0) {
@@ -108,8 +107,9 @@ const ShowCase = () => {
                         const startTime = new Date();
                         startTime.setHours(hour, minute, 0, 0);
                         const recurzive = (currentI: number) => {
-                            if (now.getHours() > startTime.getHours() || (now.getHours() === startTime.getHours() && now.getMinutes() >= startTime.getMinutes())) {
-
+                            if (now.getHours() > startTime.getHours()
+                                || (now.getHours() === startTime.getHours() && now.getMinutes() >= startTime.getMinutes())
+                            ) {
                             const current = config.changeTimes[currentI];
                                 // @ts-ignore
                             const endHour = config?.[current].endTime.split(":").map(Number)[0];
@@ -134,7 +134,10 @@ const ShowCase = () => {
                                         const nextPlanedChangeEndTime = new Date();
                                         nextPlanedChangeEndTime.setHours(endhour, endminute, 0, 0);
 
-                                        if (now.getHours() < nextPlanedChangeTime.getHours() || (now.getHours() === nextPlanedChangeTime.getHours() && now.getMinutes() < nextPlanedChangeTime.getMinutes())) {
+                                        if (now.getHours() < nextPlanedChangeTime.getHours() ||
+                                            (now.getHours() === nextPlanedChangeTime.getHours() && now.getMinutes() < nextPlanedChangeTime.getMinutes())
+                                        ) {
+                                            console.log(changeTime)
                                             recurzive(currentI);
                                         } else {
                                             // @ts-ignore
@@ -161,16 +164,7 @@ const ShowCase = () => {
                         startTime.setHours(hour, minute, 0, 0);
 
                         if (now.getHours() < startTime.getHours() || (now.getHours() === startTime.getHours() && now.getMinutes() < startTime.getMinutes())) {
-                            const current = config.changeTimes[i];
-                            // @ts-ignore
-                            const endHour = config?.[current].endTime.split(":").map(Number)[0];
-                            // @ts-ignore
-                            const endMinute = config?.[current].endTime.split(":").map(Number)[1];
-                            const endTime = new Date();
-                            endTime.setHours(endHour, endMinute, 0, 0);
-                            fileNamesTime = config.changeTimes[i];
-                            // @ts-ignore
-                            changeTime = endTime;
+                            changeTime = startTime;
                             console.log('changeTime:', changeTime);
                             startCountDownTillChange();
                             break;
@@ -192,7 +186,7 @@ const ShowCase = () => {
                         changeTime: fileNamesTime,
                     });
                     // @ts-ignore
-                }else if (config?.[fileNamesTime].mediaType === "video"){
+                } else if (config?.[fileNamesTime].mediaType === "video") {
                     setSlideShowConfig({
                         mediaType: "video",
                         clientId: userId,
@@ -203,19 +197,11 @@ const ShowCase = () => {
                 }
 
             }
-        } catch (error) {
+        } catch
+            (error) {
             console.error('Error loading config:', error);
         }
     }
-
-    useEffect(() => {
-
-        if (socket.fileNames && socket.fileNames.length > 0) {
-            loadConfig(socket.username);
-            console.log('ConfigLoaded');
-        }
-    }, [socket.fileNames]);
-
 
     return (
         <Box sx={{cursor: "none", width: '100%', height: windowSize}}>
@@ -224,7 +210,8 @@ const ShowCase = () => {
                     {...slideShowConfig}
                 /> : null}
             {slideShowConfig.fileNames && slideShowConfig.fileNames.length > 0 && slideShowConfig.clientId !== '' && slideShowConfig.mediaType === "video" ?
-                <MediaPlayer username={socket.username} fileName={slideShowConfig.fileNames} changeTime={slideShowConfig.changeTime}/> : null}
+                <MediaPlayer username={socket.username} fileName={slideShowConfig.fileNames}
+                             changeTime={slideShowConfig.changeTime}/> : null}
         </Box>
     )
 }

@@ -7,13 +7,11 @@ import {loadConfig} from "../config.ts";
 export const ClientWebSocket = () => {
     const [socketUrl, setSocketUrl] = useState<string>();
     const [messageHistory, setMessageHistory] = useState([]);
-    const [userMessages, setUserMessages] = useState<{ message: string }[]>([]);
 
     const [searchParams] = useSearchParams();
     const [username, setUsername] = useState('');
     const [newConfig, setNewConfig] = useState<boolean>(false);
 
-    const [fileNames, setFileNames] = useState<string[]>();
     useEffect(() => {
         const openWebsocket = async () => {
             try {
@@ -41,12 +39,19 @@ export const ClientWebSocket = () => {
 
 
     const {
-        sendMessage,
         lastMessage,
-        readyState,
-    } = useWebSocket(socketUrl,
-        {reconnectInterval: 3000,
-            shouldReconnect: (closeEvent) => true});
+    } = useWebSocket(socketUrl,{
+        reconnectInterval: 3000,
+        reconnectAttempts: Infinity,
+        shouldReconnect: (closeEvent) => socketUrl !== "",
+        onReconnectStop: () => {
+            if (socketUrl !== "") {
+                setTimeout(() => {
+                    setSocketUrl((prev) => prev);
+                }, 1000);
+            }
+        },
+    });
 
     useEffect(() => {
         if (lastMessage) {
@@ -60,14 +65,6 @@ export const ClientWebSocket = () => {
             }
 
             switch (parsedMessage.type) {
-                case 'messageFromUser':
-                    setUserMessages((prev) => prev.concat({
-                        message: parsedMessage.message,
-                    }));
-                    break;
-                case 'pong':
-                    console.log('Received pong');
-                    break;
                 case 'configUpdated':
                     console.log('Received config update');
                     setNewConfig(true);
@@ -79,19 +76,8 @@ export const ClientWebSocket = () => {
         }
     }, [lastMessage]);
 
-    // const getFileForUser = () => {
-    //     sendMessage(JSON.stringify({type: 'getFilesForUser', targetUser: username}));
-    // }
-
-
     return {
-        sendMessage,
-        lastMessage,
-        readyState,
-        messageHistory,
-        userMessages,
         username,
-        fileNames,
         setNewConfig,
         newConfig
     }
