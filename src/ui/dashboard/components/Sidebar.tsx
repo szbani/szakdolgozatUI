@@ -94,15 +94,6 @@ export default function ResponsiveDrawer() {
                 <List
                     component={"nav"}
                 >
-                    {/*<ListItem sx={{paddingX: 0}}>*/}
-                    {/*    <ListItemButton sx={{borderRadius: 3}} component={NavLink} to={"/"}*/}
-                    {/*                    selected={currentTab == "" ? true : false}*/}
-                    {/*                    onClick={() => setCurrentTab('')}>*/}
-                    {/*        <HomeRounded/>*/}
-                    {/*        <Typography>Home</Typography>*/}
-                    {/*    </ListItemButton>*/}
-                    {/*</ListItem>*/}
-
                     <ListItem sx={{paddingX: 0}}>
                         <ListItemButton sx={{borderRadius: 3}} component={NavLink} to={"displays"}
                                         selected={currentTab == "displays" ? true : false}
@@ -111,22 +102,6 @@ export default function ResponsiveDrawer() {
                             <Typography>Displays</Typography>
                         </ListItemButton>
                     </ListItem>
-                    {/*<ListItem sx={{paddingX: 0}}>*/}
-                    {/*    <ListItemButton sx={{borderRadius: 3}} component={NavLink} to={"playlists"}*/}
-                    {/*                    selected={currentTab == "playlists" ? true : false}*/}
-                    {/*                    onClick={() => setCurrentTab('playlists')}>*/}
-                    {/*        <Queue/>*/}
-                    {/*        <Typography>Playlists</Typography>*/}
-                    {/*    </ListItemButton>*/}
-                    {/*</ListItem>*/}
-                    {/*<ListItem sx={{paddingX: 0}}>*/}
-                    {/*    <ListItemButton sx={{borderRadius: 3}} component={NavLink} to={"Timings"}*/}
-                    {/*                    selected={currentTab == "timings" ? true : false}*/}
-                    {/*                    onClick={() => setCurrentTab('timings')}>*/}
-                    {/*        <Timelapse/>*/}
-                    {/*        <Typography>Timings</Typography>*/}
-                    {/*    </ListItemButton>*/}
-                    {/*</ListItem>*/}
                     <ListItem sx={{paddingX: 0}}>
                         <ListItemButton sx={{borderRadius: 3}} component={NavLink} to={"accounts"}
                                         selected={currentTab == "accounts" ? true : false}
@@ -136,48 +111,6 @@ export default function ResponsiveDrawer() {
                         </ListItemButton>
                     </ListItem>
                 </List>
-                {/*<List*/}
-                {/*    sx={{*/}
-                {/*        mt: 'auto',*/}
-                {/*        flexGrow: 0,*/}
-                {/*        // '--ListItem-radius': (theme) => theme.cssVariables.radius.sm,*/}
-                {/*        '--List-gap': '8px',*/}
-                {/*    }}*/}
-                {/*>*/}
-                {/*/!*    <ListItem sx={{paddingX: 0}}>*!/*/}
-                {/*/!*        <ListItemButton sx={{borderRadius: 3}}>*!/*/}
-                {/*/!*            <SettingsRounded/>*!/*/}
-                {/*/!*            Settings*!/*/}
-                {/*/!*        </ListItemButton>*!/*/}
-                {/*/!*    </ListItem>*!/*/}
-                {/*</List>*/}
-                {/*<Card*/}
-                {/*    // variant="soft"*/}
-                {/*    color="neutral"*/}
-                {/*    sx={{*/}
-                {/*        boxShadow: 'none',*/}
-                {/*        mt: 'auto',*/}
-                {/*        flexGrow: 0,*/}
-                {/*        // '--ListItem-radius': (theme) => theme.cssVariables.radius.sm,*/}
-                {/*        '--List-gap': '8px',*/}
-                {/*    }}*/}
-                {/*>*/}
-                {/*    <Stack*/}
-                {/*        direction="row"*/}
-                {/*        sx={{justifyContent: 'space-between', alignItems: 'center'}}*/}
-                {/*    >*/}
-                {/*        <Typography>Available displays</Typography>*/}
-                {/*        <IconButton>*/}
-                {/*            <CloseRounded/>*/}
-                {/*        </IconButton>*/}
-                {/*    </Stack>*/}
-                {/*    <Typography>*/}
-                {/*        There are {registeredDisplays.length} device online ready to display content*/}
-                {/*        from {registeredDisplays.length} devices.*/}
-                {/*    </Typography>*/}
-                {/*    <LinearProgress variant={'determinate'} value={80} sx={{my: 1}}/>*/}
-                {/*</Card>*/}
-
             </Box>
             <Divider/>
             <Box sx={{display: 'flex', gap: 1, alignItems: 'center'}}>

@@ -12,10 +12,9 @@ import {useTheme} from "@mui/material";
 
 const thumbsContainer = {
     display: 'flex',
-    flexDirection: 'row',
     flexWrap: 'wrap',
-    // height: 350,
-    overflow: 'auto',
+    height: "100%",
+    overflow: 'scroll',
     width: '100%'
 };
 
@@ -79,7 +78,7 @@ const rejectStyle = {
 };
 
 
-export const FileDropZone = (props) => {
+export const UploadContent = (props) => {
     const theme = useTheme();
     const [eSnackbarMessage, seteSnackbarMessage] = useState("");
     const [eSnackbarOpen, seteSnackbarOpen] = useState(false);
@@ -99,7 +98,10 @@ export const FileDropZone = (props) => {
         isDragAccept,
         isDragReject
     } = props.acceptedFileType == "video" ? useDropzone({
-        accept: {'video/*': []},
+        accept: {
+            'video/*': [],
+            'audio/*': []
+        },
         maxFiles: 1,
         maxSize: 5368709120,
         onDrop: acceptedFiles => {
@@ -264,53 +266,64 @@ export const FileDropZone = (props) => {
     ]);
 
     return (
-        <Box height={{xs: "50vh",md:"35vh",lg:"45vh"}}>
-            <section className="container">
-                <Grid container spacing={2}>
-                    <Grid size={{xs: 12, md: 2.5, lg: 4.5, xl:6}} sx={{
-                        textAlign: "center",
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '100%',
-                        height: '100%',
-                    }} {...getRootProps({style})}>
-                        <input {...getInputProps()} />
-                        {props.acceptedFileType == "video" ?
-                            <p>Drag 'n' drop a video file here, or click to select a file</p> :
-                            <p>Drag 'n' drop some Images here, or click to select files (15 max)</p>}
-                    </Grid>
-                    <Grid size={{xs: 12,  md: 9.5, lg: 7.5, xl: 6}}>
-                        <aside style={thumbsContainer}>
-                            {thumbs}
-                            <AppSnackbar message={eSnackbarMessage} open={eSnackbarOpen} setOpen={seteSnackbarOpen}
-                                         status={eSnackbarStatus}></AppSnackbar>
-                        </aside>
-                    </Grid>
-                    <Grid minHeight={50} size={12}>
-                        {files.length > 0 ?
-                            <>
-                                {props.acceptedFileType == "image" ?
+        <Box height={"inherit"} mb={2}>
+            <section className="container" style={{height: "100%"}}>
+                <Grid container spacing={2} height={"100%"}>
+                    <Grid size={{xs: 12, md: 2.5, lg: 4.5, xl: 6}}
+                          sx={{
+                              display: 'flex',
+                              width: '100%',
+                              height: {xs:"30%", md:"100%"},
+                          }}
+                    >
+                        <Box
+                            display={"flex"}
+                            flexDirection={'column'}
+                            width={"100%"}
+                        >
+                            <Box
+                                textAlign={"center"}
+                                alignItems={'center'}
+                                justifyContent={'center'}
+                                {...getRootProps({style})}
+                            >
+                                <input {...getInputProps()} />
+                                {
+                                    props.acceptedFileType == "video" ?
+                                        <p>Drag 'n' drop a video file here, or click to select a file</p> :
+                                        <p>Drag 'n' drop some Images here, or click to select files (15 max)</p>
+                                }
+                            </Box>
+
+                            {files.length > 0 ?
+                                props.acceptedFileType == "image" ?
                                     <Button
                                         disabled={uploading}
                                         onClick={() => handleUpload()}
-                                        sx={{marginRight: 1}}
+                                        sx={{marginTop: 1}}
                                     >
                                         {uploading ? "Uploading " : "Upload Images"}
                                     </Button> :
                                     <Button
                                         disabled={uploading}
                                         onClick={() => handleUpload()}
-                                        sx={{marginRight: 1}}
+                                        sx={{marginTop: 1}}
                                     >
                                         {uploading ? "Uploading " : "Upload Video"}
                                     </Button>
-                                }
-                            </>
-                            : null}
+                                : null}
+                        </Box>
+                    </Grid>
+                    <Grid size={{xs: 12, md: 9.5, lg: 7.5, xl: 6}} height={{xs: '70%',md:'100%'}}>
+                        <aside style={thumbsContainer}>
+                            {thumbs}
+                        </aside>
                     </Grid>
                 </Grid>
             </section>
+            <AppSnackbar message={eSnackbarMessage} open={eSnackbarOpen} setOpen={seteSnackbarOpen}
+                         status={eSnackbarStatus}></AppSnackbar>
         </Box>
+
     );
 }

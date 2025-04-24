@@ -13,7 +13,6 @@ import {
 import {CSS} from '@dnd-kit/utilities';
 import Box from "@mui/material/Box";
 import {slideShowProps} from "./ClientUI.tsx";
-import {restrictToHorizontalAxis, restrictToVerticalAxis} from "@dnd-kit/modifiers";
 import {
     arrayMove,
     horizontalListSortingStrategy,
@@ -40,8 +39,8 @@ const SortableItem = (props) => {
 
     const style = {
         transform: CSS.Transform.toString(transform),
-        height: isXs ? "20vh" : "25vh",
-        width: isXs ? "34vw" : isSm ? "42vw" : "30vw",
+        height: isXs ? "20vh" : "20vh",
+        width: isXs ? "34vw" : isSm ? "200px" : "200px",
         margin: 8,
         border: props.active ? "2px solid #05e195" : "1px solid black"
     };
@@ -54,7 +53,7 @@ const SortableItem = (props) => {
     );
 }
 
-const PictureOrder = (props: slideShowProps) => {
+const OrderContent = (props: slideShowProps) => {
     const [activeId, setActiveId] = useState(null);
     const [fileOrder, setFileOrder] = useState(props.fileNames);
     const {sendMessage} = useWebSocketContext();
@@ -120,14 +119,14 @@ const PictureOrder = (props: slideShowProps) => {
     }
 
     return (
-        <Card>
-            <CardHeader title={cardTitle()}/>
+        <Card sx={{height: "100%"}}>
+            <CardHeader sx={{height:"15%"}} title={cardTitle()}/>
             <CardContent sx={{
                 display: "flex",
-                height: {xs: "45vh", md: "auto"},
-                overflow: "auto",
+                height: {xs: "75%", md: "85%"},
+                overflow: "scroll",
                 flexDirection: "row",
-                flexWrap: {xs: "wrap", md: "nowrap"}
+                flexWrap: {xs: "wrap"}
             }}>
                 {fileOrder.length === 0 && <Typography margin={5} fontSize={20}>No images to display</Typography>}
                 <DndContext
@@ -146,20 +145,9 @@ const PictureOrder = (props: slideShowProps) => {
                                                  changeTime={props.changeTime}></SortableItem>
                         })}
                     </SortableContext>
-                    <DragOverlay>
-                        {activeId ? (
-                            <Box>
-                                <img
-                                    src={`/displays/${props.clientId}/${props.changeTime.replace(":", "_")}/${activeId}`}
-                                    style={{
-                                        height: "25vh", maxWidth: "30vw"
-                                    }}/>
-                            </Box>
-                        ) : null}
-                    </DragOverlay>
                 </DndContext>
             </CardContent>
-            <CardActions>
+            <CardActions sx={{display: {md:"none"}, height:'10%'}}>
                 <Button sx={{width:{xs:"50%"}}} onClick={() => handleButton(1)}>Move Up</Button>
                 <Button sx={{width:{xs:"50%"}}} onClick={() => handleButton(-1)}>Move Down</Button>
             </CardActions>
@@ -167,4 +155,4 @@ const PictureOrder = (props: slideShowProps) => {
     );
 }
 
-export default PictureOrder;
+export default OrderContent;

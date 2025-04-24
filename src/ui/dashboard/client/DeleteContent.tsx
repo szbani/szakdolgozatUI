@@ -76,10 +76,10 @@ const MediaBox = ({clientId, active, changeTime, setActive, items, setItems, del
     }
 
     return (
-        <Card sx={{width:{xs:"100%",md:"50%"},height: {xs:"30vh",md:"55vh"}}}>
+        <Card sx={{width:{xs:"100%",md:"50%"},height: "100%"}}>
             <CardHeader title={del == 0 ? "Files To Remain" : DeleteTitle()} sx={{height: "15%"}}></CardHeader>
-            <CardContent sx={{p:0,m:2,height:"80%", overflow:"scroll"}}>
-                <Grid container spacing={1} overflow={"scroll"}>
+            <CardContent sx={{p:0,m:2,height:"85%", overflow:"scroll"}}>
+                <Grid container spacing={1}>
                     {items.map((item, index) => {
                         return (
                             <BoxItem changeTime={changeTimeDir} clientId={clientId} key={index} item={item} onClick={() => setItemActive(index)}
@@ -92,7 +92,7 @@ const MediaBox = ({clientId, active, changeTime, setActive, items, setItems, del
     )
 }
 
-const DeleteMedia = ({fileNames, changeTime, clientId}) => {
+const DeleteContent = ({fileNames, changeTime, clientId}) => {
     const [currentItems, setCurrentItems] = useState(fileNames);
     const [deleteItems, setDeleteItems] = useState([]);
     const [currentActive, setCurrentActive] = useState<number[]>([]);
@@ -146,7 +146,7 @@ const DeleteMedia = ({fileNames, changeTime, clientId}) => {
     }
 
     return (
-        <Box sx={{display: "flex", gap: 1, flexDirection: {xs:"column", md:"row"}, justifyContent: "center", alignItems: "center"}}>
+        <Box sx={{display: "flex", gap: 1, flexDirection: {xs:"column", md:"row"}, height:'100%', justifyContent: "center", alignItems: "center"}}>
             <MediaBox clientId={clientId} changeTime={changeTime} key={"current"} active={currentActive} setItems={setCurrentItems} setActive={setCurrentActive}
                       items={currentItems}></MediaBox>
             <Grid container height={"50%"} gap={2} spacing={0} sx={{justifyContent: "center", alignItems: "center"}} width={{xs:"100%",md:"9%",lg:"7%", xl:"5%"}}>
@@ -169,4 +169,4 @@ const DeleteMedia = ({fileNames, changeTime, clientId}) => {
         </Box>
     )
 }
-export default DeleteMedia;
+export default DeleteContent;

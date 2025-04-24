@@ -4,14 +4,14 @@ import Step from '@mui/material/Step';
 import Button from "@mui/material/Button";
 import {Backdrop, CardActions, Fade, Modal, StepButton, Tab, tabClasses} from "@mui/material";
 import {SyntheticEvent, useState} from "react";
-import {FileDropZone} from "../client/FileDropZone.tsx";
+import {UploadContent} from "./UploadContent.tsx";
 import {TabContext, TabList, TabPanel} from "@mui/lab";
 import {Image, Videocam} from "@mui/icons-material";
 import {slideShowProps} from "./ClientUI.tsx";
-import PictureOrder from "./PictureOrder.tsx";
+import OrderContent from "./OrderContent.tsx";
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
-import DeleteMedia from "./DeleteMedia.tsx";
+import DeleteContent from "./DeleteContent.tsx";
 
 const BaseUploadMenuModal = (props: slideShowProps) => {
 
@@ -35,7 +35,7 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
         px: 2,
     };
 
-    let steps = [
+    const steps = [
         // 'Select Time Period',
         'Select Files to Delete',
         'Select Files to Upload',
@@ -47,19 +47,19 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
 
     const [activeStep, setActiveStep] = useState(0);
 
-    const handleNext = () => {
-        if (activeStep === steps.length - 1) handleClose();
-        else setActiveStep((prevActiveStep) => prevActiveStep + 1);
-    };
+    // const handleNext = () => {
+    //     if (activeStep === steps.length - 1) handleClose();
+    //     else setActiveStep((prevActiveStep) => prevActiveStep + 1);
+    // };
 
     const handleStep = (step: number) => () => {
         setActiveStep(step);
     };
 
-    const handleBack = () => {
-        if (activeStep === 0) handleClose();
-        else setActiveStep((prevActiveStep) => prevActiveStep - 1);
-    };
+    // const handleBack = () => {
+    //     if (activeStep === 0) handleClose();
+    //     else setActiveStep((prevActiveStep) => prevActiveStep - 1);
+    // };
 
     const [open, setOpen] = useState(false);
     const handleOpen = (page: number) => {
@@ -99,7 +99,7 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
             >
                 <Fade in={open}>
                     <Box sx={style} width={{xs: "100%", md: "80%"}} height={{xs: "100%", md: "80%"}}>
-                        <Stepper activeStep={activeStep} alternativeLabel nonLinear sx={{mb: 2}}>
+                        <Stepper activeStep={activeStep} alternativeLabel nonLinear sx={{mb: 2, height:"10%"}}>
                             {steps.map((label, index) => {
                                 const stepProps: { completed?: boolean } = {};
                                 return (
@@ -109,14 +109,15 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
                                 )
                             })}
                         </Stepper>
-                        <Box>
+                        <Box position={'relative'} height={'90%'} width={'100%'}>
                             {activeStep === 0 ?
-                                <DeleteMedia fileNames={props.fileNames} changeTime={props.changeTime}
-                                             clientId={props.clientId}/>
+                                <DeleteContent fileNames={props.fileNames} changeTime={props.changeTime}
+                                               clientId={props.clientId}/>
                                 : activeStep === 1
                                     ? <Card
                                         sx={{
                                             marginBottom: 4,
+                                            height:"100%"
                                         }}
                                     >
                                         <TabContext value={tabIndex}>
@@ -154,15 +155,15 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
                                                 >
                                                 </Tab>
                                             </TabList>
-                                            <TabPanel value={0}>
-                                                <FileDropZone
+                                            <TabPanel value={0} sx={{height:"92%"}}>
+                                                <UploadContent
                                                     acceptedFileType={'image'}
                                                     isPlaylist={false}
                                                     changeTime={props.changeTime}
                                                 />
                                             </TabPanel>
-                                            <TabPanel value={1}>
-                                                <FileDropZone
+                                            <TabPanel value={1} sx={{height:"92%"}}>
+                                                <UploadContent
                                                     acceptedFileType={'video'}
                                                     isPlaylist={false}
                                                     changeTime={props.changeTime}
@@ -170,24 +171,23 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
                                             </TabPanel>
                                         </TabContext>
                                     </Card>
-                                    : <PictureOrder {...props}></PictureOrder>
+                                    : <OrderContent {...props}></OrderContent>
                             }
                         </Box>
-                        <Box position={"absolute"} bottom={0} right={0} p={2} gap={2} display={"flex"} justifyContent={"flex-end"} width={"100%"}>
-                            <Button
-                                onClick={handleBack}
-                                sx={{width:{xs:"100%", md:"15%"}}}
-                            >
-                                {activeStep === 0 ? 'Exit' : 'Back'}
-                            </Button>
-                            <Button
-                                onClick={handleNext}
-                                sx={{width:{xs:"100%", md:"15%"}}}
-                            >
-                                {activeStep === steps.length - 1 ? 'Exit' : 'Next'}
-                            </Button>
-                        </Box>
-
+                        {/*<Box position={"absolute"} bottom={0} right={0} p={2} gap={2} display={"flex"} justifyContent={"flex-end"} width={"100%"}>*/}
+                        {/*    <Button*/}
+                        {/*        onClick={handleBack}*/}
+                        {/*        sx={{width:{xs:"100%", md:"15%"}}}*/}
+                        {/*    >*/}
+                        {/*        {activeStep === 0 ? 'Exit' : 'Back'}*/}
+                        {/*    </Button>*/}
+                        {/*    <Button*/}
+                        {/*        onClick={handleNext}*/}
+                        {/*        sx={{width:{xs:"100%", md:"15%"}}}*/}
+                        {/*    >*/}
+                        {/*        {activeStep === steps.length - 1 ? 'Exit' : 'Next'}*/}
+                        {/*    </Button>*/}
+                        {/*</Box>*/}
                     </Box>
                 </Fade>
             </Modal>

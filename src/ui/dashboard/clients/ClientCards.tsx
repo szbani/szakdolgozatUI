@@ -27,35 +27,36 @@ export const ClientCards = (clients: IClient[], editDialogHandler: EditDialogHan
                         }
                         title={client.NickName ?? "Unregistered"}
                         subheader={`KioskName: ${client.KioskName}`}
-                        sx={{lineBreak: "anywhere", overflow: 'auto', whiteSpace: 'normal', paddingBottom:1}}
+                        sx={{lineBreak: "anywhere", overflow: 'auto', whiteSpace: 'normal', paddingBottom: 1}}
                     >
                     </CardHeader>
-                    <CardContent sx={{paddingY:0, overflow:"auto", whiteSpace: 'normal',lineBreak:'normal'}}>
+                    <CardContent sx={{paddingY: 0, overflow: "auto", whiteSpace: 'normal', lineBreak: 'normal'}}>
                         <Typography variant="body2" color="text.secondary">
                             {client.Description}
                         </Typography>
                     </CardContent>
                     <Box component={client.KioskName != null ? NavLink : Box} to={"client/" + client.KioskName}>
                         <CardContent>
-                            {client.Status ?
-                                <Typography>
-                                    <Circle color="error"/>Offline
-                                </Typography> :
-                                <Typography
-                                    color={"primary"}
-                                    sx={{
-                                        fontWeight: 'bold',
-                                        textDecoration: 'none',
-                                        '&:hover': {
-                                            textDecoration: 'underline',
-                                            color: 'primary.dark'
-                                        }
-                                    }}
-                                >
+                            <Typography
+                                color={"primary"}
+                                sx={{
+                                    fontWeight: 'bold',
+                                    textDecoration: 'underline',
+                                    textDecorationColor: 'text.primary',
+                                    '&:hover': {
+                                        color: 'primary.dark'
+                                    }
+                                }}
+                            >{client.Status ?
+                                <>
                                     <Circle color="success"/>Online<br/>
-                                    Click To Manage
-                                </Typography>
+                                </>:
+                                <>
+                                    <Circle color="error"/>Offline<br/>
+                                </>
                             }
+                                Click To Manage
+                            </Typography>
                         </CardContent>
                     </Box>
                 </Card>

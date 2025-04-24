@@ -22,7 +22,7 @@ import {changeTimesData} from "./ClientUI.tsx";
 import 'dayjs/locale/hu.js';
 
 // @ts-ignore
-const Schedule = ({clientId, setTime, selectedTime, times}) => {
+const ScheduleModal = ({clientId, setTime, selectedTime, times}) => {
     // @ts-ignore
     const {sendMessage} = useWebSocketContext();
 
@@ -127,7 +127,7 @@ const Schedule = ({clientId, setTime, selectedTime, times}) => {
                     aria-describedby="alert-dialog-description"
                 >
                     <DialogTitle id="alert-dialog-title">
-                        {"New Schedule"}
+                        {"New ScheduleModal"}
                     </DialogTitle>
                     <DialogContent sx={{display: "flex", flexDirection: {xs: "column", sm: "row"}}}>
                         <DialogContentText pb={2} pr={1} id="alert-dialog-description">
@@ -135,20 +135,37 @@ const Schedule = ({clientId, setTime, selectedTime, times}) => {
                         </DialogContentText>
                         <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"hu"}>
                             <MobileTimePicker
-                                sx={{width: {xs:"70%",sm:"30%"}, m: "auto", mb: {xs: 2, sm: "auto"}, mr: {xs: "auto", sm: 2}}}
+                                sx={{
+                                    width: {xs: "70%", sm: "30%"},
+                                    m: "auto",
+                                    mb: {xs: 2, sm: "auto"},
+                                    mr: {xs: "auto", sm: 2}
+                                }}
                                 label={"Start Time"}
                                 slotProps={{
-                                    toolbar: {sx: {".MuiButtonBase-root": {backgroundColor: theme.palette.mode == "light" ? "#c0f1e0" : "#374941"}}},
+                                    toolbar: {
+                                        sx: {
+                                            ".MuiButtonBase-root": {
+                                                backgroundColor: theme.palette.mode == "light" ? "#c0f1e0" : "#374941"
+                                            }
+                                        }
+                                    },
                                 }}
                                 onChange={handleStartChange}
                             />
                         </LocalizationProvider>
                         <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"hu"}>
                             <MobileTimePicker
-                                sx={{width: {xs:"70%",sm:"30%"}, m: "auto"}}
+                                sx={{width: {xs: "70%", sm: "30%"}, m: "auto"}}
                                 label={"End Time"}
                                 slotProps={{
-                                    toolbar: {sx: {".MuiButtonBase-root": {backgroundColor: theme.palette.mode == "light" ? "#c0f1e0" : "#374941"}}},
+                                    toolbar: {
+                                        sx: {
+                                            ".MuiButtonBase-root": {
+                                                backgroundColor: theme.palette.mode == "light" ? "#c0f1e0" : "#374941"
+                                            }
+                                        }
+                                    },
                                 }}
                                 onChange={handleEndChange}
                             />
@@ -165,4 +182,4 @@ const Schedule = ({clientId, setTime, selectedTime, times}) => {
     );
 }
 
-export default Schedule;
+export default ScheduleModal;
