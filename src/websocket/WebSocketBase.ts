@@ -1,8 +1,9 @@
-//@ts-nocheck
-import useWebSocket from "react-use-websocket";
-import {useEffect, useState} from "react";
-import {useNavigate} from "react-router-dom";
-import {SnackbarProps} from "../ui/dashboard/components/Snackbars.tsx";
+// @ts-nocheck
+import { useEffect, useState, useRef, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
+import { HubConnectionBuilder, LogLevel, HubConnection } from "@microsoft/signalr";
+import { SnackbarProps } from "../ui/dashboard/components/Snackbars.tsx";
+import { loadConfig } from "../config.ts"; // Assuming loadConfig is available
 
 interface AccountInformation {
     id: string;
@@ -10,181 +11,300 @@ interface AccountInformation {
     Email: string;
 }
 
-export const Websocket = (socketUrl: string) => {
-    const [messageHistory, setMessageHistory] = useState([]);
-    const [registeredDisplays, setRegisteredDisplays] = useState<string[]>(['']);
-    const [unRegisteredDisplays, setUnRegisteredDisplays] = useState<string[]>(['']);
-    const [uploading, setUploading] = useState<boolean>(false);
+export const Websocket = () => {
     const navigate = useNavigate();
-    const [fileNames, setFileNames] = useState([""]);
     const loggedIn = sessionStorage.getItem('loggedIn');
 
-    const [admins, setAdmins] = useState<string[]>([]);
+    const connectionRef = useRef<HubConnection | null>(null);
 
+    const [registeredDisplays, setRegisteredDisplays] = useState<any[]>([]); // Use any[] for now, or define a DisplayStatus interface
+    const [unRegisteredDisplays, setUnRegisteredDisplays] = useState<any[]>([]); // Use any[] for now
+    const [uploading, setUploading] = useState<boolean>(false);
+    const [fileNames, setFileNames] = useState<string[]>([]);
+    const [admins, setAdmins] = useState<string[]>([]); // Assuming a list of usernames or IDs
     const [newConfig, setNewConfig] = useState<boolean>(false);
-    const [accountInformation, setAccountInformation] = useState<AccountInformation>('');
+    const [accountInformation, setAccountInformation] = useState<AccountInformation>(''); // Initialize with null
 
     const [snackbarOpen, setSnackbarOpen] = useState(false);
     const [snackbarProps, setSnackbarProps] = useState<SnackbarProps>({
-        setOpen: () => {
-        },
+        setOpen: () => {},
         open: false,
         message: '',
         status: 'info',
     });
 
-    if (!loggedIn) {
-        navigate('/signin');
-    }
+    // Effect for handling snackbar state
     useEffect(() => {
         if (!snackbarOpen) {
-            setSnackbarProps({
-                setOpen: setSnackbarOpen,
+            setSnackbarProps((prev) => ({
+                ...prev,
                 open: false,
                 message: '',
                 status: 'info',
-            });
+            }));
         }
     }, [snackbarOpen]);
 
+    // Initial check for login status
     useEffect(() => {
         if (!loggedIn) {
             navigate('/signin');
         }
-    }, []);
+    }, [loggedIn, navigate]);
 
-    const {
-        sendMessage,
-        lastMessage,
-        readyState
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } = useWebSocket(socketUrl, {
-        reconnectInterval: 3000,
-        shouldReconnect:
-            (closeEvent) => true,
-        reconnectAttempts: 3,
-        onReconnectStop: () => {
-            navigate('/signin');
-        },
-    });
-
+    // Main SignalR connection effect
     useEffect(() => {
-        if (lastMessage) {
-            let parsedMessage;
-            console.log('Received message:', lastMessage.data);
-            try {
-                parsedMessage = JSON.parse(lastMessage.data);
-            } catch (e) {
-                console.error('Could not parse message', e);
-                return
+        const setupSignalR = async () => {
+            if (!loggedIn) {
+                // If not logged in, don't try to connect. The initial check above handles navigation.
+                return;
             }
 
-            switch (parsedMessage.type) {
-                case 'ConnectionAccepted': {
-                    setAccountInformation(JSON.parse(parsedMessage.content));
-                    console.log('Connection accepted');
-                    break;
+            const config = await loadConfig();
+            if (!config?.websocket) {
+                console.error('Cannot connect to SignalR: Web API URL missing in config.');
+                return;
+            }
+
+            // Dispose of existing connection if it exists
+            if (connectionRef.current) {
+                try {
+                    console.log("Stopping existing SignalR connection for admin...");
+                    await connectionRef.current.stop();
+                } catch (error) {
+                    console.warn("Error stopping existing admin SignalR connection:", error);
+                } finally {
+                    connectionRef.current = null;
                 }
-                case 'connectedUsers':
-                    setRegisteredDisplays(parsedMessage.registeredDisplays);
-                    setUnRegisteredDisplays(parsedMessage.unRegisteredDisplays);
-                    // setAdmins(parsedMessage.admins);
-                    console.log('Connected users:', parsedMessage.registeredDisplays);
-                    console.log('Connected users:', parsedMessage.unRegisteredDisplays);
-                    break;
-                case'fileArrived':
-                    setUploading(true);
-                    // console.log('File arrived:', parsedMessage.content);
-                    break;
-                case 'pong':
-                    console.log('Received pong');
-                    break;
-                case 'filesForUser':
-                    // console.log('Files for user:', parsedMessage.files);
-                    setFileNames(parsedMessage.content);
-                    break;
-                case 'Error':
-                    // console.log('Error:', parsedMessage.content);
-                    setSnackbarOpen(true);
-                    setSnackbarProps({
-                        setOpen: setSnackbarOpen,
-                        open: true,
-                        message: parsedMessage.content,
-                        status: 'error',
-                    });
-                    break;
-                case "fileStreamStarted":
-                    // console.log('File stream started:', parsedMessage.content);
-                    break;
-                case 'Success':
-                    // console.log('Success:', parsedMessage.content);
-                    setSnackbarOpen(true);
-                    setSnackbarProps({
-                        setOpen: setSnackbarOpen,
-                        open: true,
-                        message: parsedMessage.content,
-                        status: 'success',
-                    });
-                    break;
-                case "Information":
-                    // console.log('Information:', parsedMessage.content);
-                    setSnackbarOpen(true);
-                    setSnackbarProps({
-                        setOpen: setSnackbarOpen,
-                        open: true,
-                        message: parsedMessage.content,
-                        status: 'info',
-                    });
-                    break;
-                case "ConfigUpdated":
-                    setNewConfig(true);
-                    setSnackbarOpen(true);
-                    setSnackbarProps({
-                        setOpen: setSnackbarOpen,
-                        open: true,
-                        message: parsedMessage.content,
-                        status: 'success',
-                    });
-                    break;
-                case "AdminList":
-                    setAdmins(parsedMessage.content);
-                    break;
-                case"Logout":
+            }
+
+            const hubUrl = `${config.websocket}/adminhub`;
+
+            const connection = new HubConnectionBuilder()
+                .withUrl(hubUrl, {
+                    withCredentials: true
+                })
+                .withAutomaticReconnect({
+                    nextRetryDelayInMilliseconds: retryContext => {
+                        if (retryContext.elapsedMilliseconds < 60000) {
+                            return Math.random() * 5000;
+                        }
+                        return null;
+                    }
+                })
+                .configureLogging(LogLevel.Information)
+                .build();
+
+            connectionRef.current = connection; // Store the connection instance
+
+            // --- Register SignalR Hub Event Listeners ---
+            connection.on("UpdateDisplayStatuses", (registeredJson: string, unRegisteredJson: string) => {
+                console.log('Received UpdateDisplayStatuses:', registeredJson, unRegisteredJson);
+                try {
+                    setRegisteredDisplays(JSON.parse(registeredJson));
+                    setUnRegisteredDisplays(JSON.parse(unRegisteredJson));
+                } catch (e) {
+                    console.error('Failed to parse display statuses:', e);
+                }
+            });
+
+            connection.on("ReceiveAccountInformation", (accountInfoJson: string) => {
+                console.log('Received Account Information:', accountInfoJson);
+                try {
+                    setAccountInformation(JSON.parse(accountInfoJson));
+                } catch (e) {
+                    console.error('Failed to parse account information:', e);
+                }
+            });
+
+            connection.on("ReceiveFilesForUser", (filesJson: string) => {
+                console.log('Received files for user:', filesJson);
+                try {
+                    setFileNames(JSON.parse(filesJson));
+                } catch (e) {
+                    console.error('Failed to parse files for user:', e);
+                }
+            });
+
+            connection.on("ReceiveAdminList", (adminsJson: string) => {
+                console.log('Received Admin List:', adminsJson);
+                try {
+                    setAdmins(JSON.parse(adminsJson));
+                } catch (e) {
+                    console.error('Failed to parse admin list:', e);
+                }
+            });
+
+            connection.on("ConfigUpdated", () => {
+                console.log('Received ConfigUpdated notification');
+                setNewConfig(true);
+                // Optionally show a snackbar for config update
+                setSnackbarOpen(true);
+                setSnackbarProps({
+                    setOpen: setSnackbarOpen,
+                    open: true,
+                    message: 'Display configuration updated.',
+                    status: 'info',
+                });
+            });
+
+            connection.on("AdminMessage", (message: string) => {
+                console.log('Received Admin Message:', message);
+                setSnackbarOpen(true);
+                setSnackbarProps({
+                    setOpen: setSnackbarOpen,
+                    open: true,
+                    message: message,
+                    status: 'info',
+                });
+            });
+
+            connection.on("SuccessMessage", (message: string) => {
+                console.log('Received Success Message:', message);
+                setSnackbarOpen(true);
+                setSnackbarProps({
+                    setOpen: setSnackbarOpen,
+                    open: true,
+                    message: message,
+                    status: 'success',
+                });
+            })
+
+            connection.on("ErrorMessage", (error: string) => {
+                console.error('Received Error Message:', error);
+                setSnackbarOpen(true);
+                setSnackbarProps({
+                    setOpen: setSnackbarOpen,
+                    open: true,
+                    message: `Error: ${error}`,
+                    status: 'error',
+                });
+            });
+
+            // --- Start the Connection ---
+            try {
+                await connection.start();
+                console.log("SignalR Admin Connected with ID:", connection.connectionId);
+                // After connection, you might want to immediately request initial data
+                await connection.invoke("GetAccountInformation");
+                await connection.invoke("GetDisplayStatuses");
+                await connection.invoke("GetAdminList");
+
+            } catch (err) {
+                console.error("SignalR Admin Connection Error: ", err);
+                // If connection fails, redirect to login if it's due to auth (e.g., 401)
+                if (err && err.statusCode === 401) {
                     sessionStorage.removeItem('loggedIn');
                     navigate('/signin');
-                    break;
-                default:
-                    console.log('Unknown message type', parsedMessage.type);
+                }
             }
-            setMessageHistory((prev) => prev.concat(lastMessage));
+        };
+
+        setupSignalR();
+
+        return () => {
+            if (connectionRef.current) {
+                console.log("Stopping SignalR admin connection on unmount/re-effect...");
+                connectionRef.current.stop()
+                    .then(() => console.log("SignalR admin connection stopped."))
+                    .catch(err => console.error("Error stopping admin SignalR connection:", err));
+            }
+        };
+    }, [loggedIn]);
+
+    // --- Functions to Invoke Hub Methods ---
+    // These functions should now call `connection.invoke`
+    const invokeHubMethod = useCallback(async (methodName: string, ...args: any[]) => {
+        if (connectionRef.current && connectionRef.current.state === "Connected") {
+            try {
+                // Ensure the method exists on the hub for better type safety if possible
+                // For example: await connectionRef.current.invoke<ReturnType>(methodName, ...args);
+                await connectionRef.current.invoke(methodName, ...args);
+                console.log(`Invoked hub method '${methodName}' with args:`, args);
+            } catch (error) {
+                console.error(`Error invoking hub method '${methodName}':`, error);
+                setSnackbarOpen(true);
+                setSnackbarProps({
+                    setOpen: setSnackbarOpen,
+                    open: true,
+                    message: `Failed to execute: ${methodName}. Error: ${error.message}`,
+                    status: 'error',
+                });
+            }
+        } else {
+            console.warn(`SignalR Admin connection not active. Cannot invoke '${methodName}'.`);
+            setSnackbarOpen(true);
+            setSnackbarProps({
+                setOpen: setSnackbarOpen,
+                open: true,
+                message: `Connection not active. Please refresh.`,
+                status: 'error',
+            });
         }
-    }, [lastMessage]);
+    }, []); // No dependencies that change per call to avoid re-creating this callback
 
-    const getConnectedUsers = () => {
-        const jsonToSend = JSON.stringify({type: 'getConnectedUsers'});
-        sendMessage(jsonToSend);
+    // General functions to interact with the hub
+    const getConnectedUsers = () => invokeHubMethod("GetDisplayStatuses");
+    const getAdminList = () => invokeHubMethod("GetAdminList");
+    const getAccountInformation = () => invokeHubMethod("GetAccountInformation");
+
+
+    const sendClientConfig = (connectionId: string, configJson: string) => invokeHubMethod("SendClientConfig", connectionId, configJson);
+    // Client configuration management
+    const setNewConfig = (configJson: string) => invokeHubMethod("SetNewConfig", configJson);
+    const changeFileOrder = (fileName: string, newOrder: number) => invokeHubMethod("ChangeFileOrder", fileName, newOrder);
+    const deleteFiles = (fileNames: string[]) => invokeHubMethod("DeleteFiles", fileNames);
+
+    // Display management functions
+    const removeDisplay = (macAddress: string) => invokeHubMethod("RemoveDisplay", macAddress);
+    const registerDisplay = (ipaddress: string) => invokeHubMethod("RegisterDisplay",ipaddress);
+    const wakeOnLanDisplay = (macAddress: string) => invokeHubMethod("WakeOnLanDisplay", macAddress);
+    const restartDisplay = (macAddress: string) => invokeHubMethod("RestartDisplay", macAddress);
+    const shutdownDisplay = (macAddress: string) => invokeHubMethod("ShutdownDisplay", macAddress);
+    // Admin management functions
+    const updateAdminTable = (id: string,username: string, password: string, email: string) => invokeHubMethod("UpdateAdminTable", id, username, password, email);
+    const deleteAdminUser = (id: string) => invokeHubMethod("DeleteAdminUser", id);
+    const logout = () => {
+        sessionStorage.removeItem('loggedIn');
+        if (connectionRef.current) {
+            connectionRef.current.stop()
+                .then(() => {
+                    console.log("SignalR connection stopped on logout.");
+                    navigate('/signin');
+                })
+                .catch(err => console.error("Error stopping SignalR connection on logout:", err));
+        } else {
+            navigate('/signin');
+        }
     }
 
-    const getAdminList = () => {
-        sendMessage(JSON.stringify({type: 'getAdminList'}));
-    }
+
+    const readyState = connectionRef.current?.state;
+
 
     return {
         accountInformation,
         fileNames,
         readyState,
-        messageHistory,
         getConnectedUsers,
+        getAccountInformation,
         registeredDisplays,
         unRegisteredDisplays,
-        sendMessage,
         uploading,
-        setAdmins,
         setUploading,
         snackbarProps,
         setNewConfig,
         newConfig,
         getAdminList,
         admins,
-    }
-}
+        sendClientConfig,
+        removeDisplay,
+        registerDisplay,
+        wakeOnLanDisplay,
+        restartDisplay,
+        shutdownDisplay,
+        updateAdminTable,
+        deleteAdminUser,
+        logout
+    };
+};

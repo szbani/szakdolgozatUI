@@ -1,4 +1,4 @@
-//@ts-nocheck
+// @ts-nocheck
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
@@ -33,7 +33,7 @@ declare module '@mui/x-data-grid' {
 }
 
 function EditToolbar(props: GridSlotProps['toolbar']) {
-    const { setRows, setRowModesModel } = props;
+    const {setRows, setRowModesModel} = props;
     const id = useRef(0);
     const handleClick = () => {
         // @ts-ignore
@@ -41,17 +41,17 @@ function EditToolbar(props: GridSlotProps['toolbar']) {
         const idref = id.current;
         setRows((oldRows) => [
             ...oldRows,
-            {id: idref, name: '', age: '', role: '', isNew: true },
+            {id: idref, name: '', age: '', role: '', isNew: true},
         ]);
         setRowModesModel((oldModel) => ({
             ...oldModel,
-            [idref]: { mode: GridRowModes.Edit, fieldToFocus: 'UserName' },
+            [idref]: {mode: GridRowModes.Edit, fieldToFocus: 'UserName'},
         }));
     };
 
     return (
         <GridToolbarContainer>
-            <Button color="primary" startIcon={<AddIcon />} onClick={handleClick}>
+            <Button color="primary" startIcon={<AddIcon/>} onClick={handleClick}>
                 Add record
             </Button>
         </GridToolbarContainer>
@@ -60,19 +60,18 @@ function EditToolbar(props: GridSlotProps['toolbar']) {
 
 const AccountTable = () => {
     // @ts-ignore
-    const {sendMessage, admins, getAdminList, setAdmins} = useWebSocketContext();
+    const {updateAdminTable, deleteAdminUser, admins, getAdminList} = useWebSocketContext();
 
-    const [rows, setRows] = useState( []);
+    const [rows, setRows] = useState([]);
     const [rowModesModel, setRowModesModel] = useState<GridRowModesModel>({});
 
     useEffect(() => {
         getAdminList();
-    },[]);
+    }, []);
 
     useEffect(() => {
         if (admins.length > 0) {
-            console.log("admins: ", JSON.parse(admins));
-            let res = JSON.parse(admins);
+            let res = admins;
             res = res.map((admin, index) => {
                 return {
                     id: admin.id,
@@ -95,11 +94,11 @@ const AccountTable = () => {
         let row = rows.find((row) => row.id == id);
         row.password = "";
 
-        setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.Edit } });
+        setRowModesModel({...rowModesModel, [id]: {mode: GridRowModes.Edit}});
     };
 
     const handleSaveClick = (id: GridRowId) => () => {
-        setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.View } });
+        setRowModesModel({...rowModesModel, [id]: {mode: GridRowModes.View}});
     };
 
     const handleDeleteClick = (id: GridRowId) => () => {
@@ -109,14 +108,14 @@ const AccountTable = () => {
         if (row.UserName == "admin") {
             return;
         }
-        sendMessage(JSON.stringify({type: "DeleteAdmin", id: id, sender: "admin"}));
+        deleteAdminUser(id);
         setRows(rows.filter((row) => row.id !== id));
     };
 
     const handleCancelClick = (id: GridRowId) => () => {
         setRowModesModel({
             ...rowModesModel,
-            [id]: { mode: GridRowModes.View, ignoreModifications: true },
+            [id]: {mode: GridRowModes.View, ignoreModifications: true},
         });
 
         const editedRow = rows.find((row) => row.id === id);
@@ -128,11 +127,11 @@ const AccountTable = () => {
 
     const processRowUpdate = (newRow: GridRowModel) => {
         const oldRow = rows.find((row) => row.id === newRow.id);
-        if(oldRow.UserName == "admin") {
+        if (oldRow.UserName == "admin") {
             return oldRow;
         }
 
-        const updatedRow = { ...newRow, isNew: false };
+        const updatedRow = {...newRow, isNew: false};
         // console.log("data: ",{type: "UpdateAdmin", id: row.id, username: updatedRow.UserName, email: updatedRow.Email, password: updatedRow.password});
         // console.log("oldRow: ", oldRow);
         // console.log("updatedRow: ", updatedRow);
@@ -141,13 +140,12 @@ const AccountTable = () => {
         if (updatedRow.UserName != oldRow.UserName || updatedRow.Email != oldRow.Email || updatedRow.password != oldRow.password) {
             console.log("Changes");
             // @ts-ignore
-            sendMessage(JSON.stringify({
-                type: "UpdateAdmin",
-                id: newRow.id.toString(),
-                username: updatedRow.UserName,
-                email: updatedRow.Email,
-                password: updatedRow.password
-            }));
+            updateAdminTable(
+                newRow.id.toString(),
+                updatedRow.UserName,
+                updatedRow.password,
+                updatedRow.Email,
+            );
         }
         // @ts-ignore
         oldRow.password = "********";
@@ -200,13 +198,13 @@ const AccountTable = () => {
             headerName: 'Actions',
             width: 100,
             cellClassName: 'actions',
-            getActions: ({ id }) => {
+            getActions: ({id}) => {
                 const isInEditMode = rowModesModel[id]?.mode === GridRowModes.Edit;
 
                 if (isInEditMode) {
                     return [
                         <GridActionsCellItem
-                            icon={<SaveIcon />}
+                            icon={<SaveIcon/>}
                             label="Save"
                             sx={{
                                 color: 'primary.main',
@@ -214,7 +212,7 @@ const AccountTable = () => {
                             onClick={handleSaveClick(id)}
                         />,
                         <GridActionsCellItem
-                            icon={<CancelIcon />}
+                            icon={<CancelIcon/>}
                             label="Cancel"
                             className="textPrimary"
                             onClick={handleCancelClick(id)}
@@ -225,14 +223,14 @@ const AccountTable = () => {
 
                 return [
                     <GridActionsCellItem
-                        icon={<EditIcon />}
+                        icon={<EditIcon/>}
                         label="Edit"
                         className="textPrimary"
                         onClick={handleEditClick(id)}
                         color="inherit"
                     />,
                     <GridActionsCellItem
-                        icon={<DeleteIcon />}
+                        icon={<DeleteIcon/>}
                         label="Delete"
                         onClick={handleDeleteClick(id)}
                         color="inherit"
@@ -242,20 +240,20 @@ const AccountTable = () => {
         },
     ];
 
-    let rowID = 0;
+    const rowID = 0;
 
     return (
         <Box bgcolor={'background.paper'} padding={1} borderRadius={3} boxShadow={2} marginBottom={2}
-            sx={{
-                height: 500,
-                width: '100%',
-                '& .actions': {
-                    color: 'text.secondary',
-                },
-                '& .textPrimary': {
-                    color: 'text.primary',
-                },
-            }}
+             sx={{
+                 height: 500,
+                 width: '100%',
+                 '& .actions': {
+                     color: 'text.secondary',
+                 },
+                 '& .textPrimary': {
+                     color: 'text.primary',
+                 },
+             }}
         >
             <DataGrid
                 rows={rows}
@@ -265,9 +263,10 @@ const AccountTable = () => {
                 onRowModesModelChange={handleRowModesModelChange}
                 onRowEditStop={handleRowEditStop}
                 processRowUpdate={processRowUpdate}
-                slots={{ toolbar: EditToolbar }}
+                onProcessRowUpdateError={console.error}
+                slots={{toolbar: EditToolbar}}
                 slotProps={{
-                    toolbar: { setRows, setRowModesModel, sendMessage, id: rowID },
+                    toolbar: {setRows, setRowModesModel, id: rowID},
                 }}
             />
         </Box>

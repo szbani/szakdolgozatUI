@@ -1,41 +1,18 @@
 //@ts-nocheck
-import React, {createContext, useContext, useEffect, useState} from "react";
-import {Websocket} from "./WebSocketBase.ts";
-import {loadConfig} from "../config.ts";
+import React, { createContext, useContext } from "react";
+import { Websocket } from "./WebSocketBase.ts"; // Import the renamed hook
 
+// Create a context to provide the SignalR hook's return values
 const WebSocketContext = createContext(null);
 
-export const WebSocketProvider = ({children}: {children: React.ReactNode}) => {
-    const [socketUrl, setSocketUrl] = useState<string>("");
-    const socket = Websocket(socketUrl);
-
-    useEffect(() => {
-        const setWebsocketURL = async () => {
-            try {
-                const config = await loadConfig();
-                try {
-                    if (config !== null) {
-                        console.log('Connecting to WS');
-                        setSocketUrl(`${config.websocket}/ws`);
-                    }
-                } catch (error) {
-                    console.error('Error connecting to WS:', error);
-                }
-            } catch (error) {
-                console.error('Error loading config:', error);
-            }
-        }
-        setWebsocketURL();
-    }, []);
+export const WebSocketProvider = ({ children }: { children: React.ReactNode }) => {
+    const adminSignalR = Websocket();
 
     return (
-        <WebSocketContext.Provider value={socket}>
+        <WebSocketContext.Provider value={adminSignalR}>
             {children}
         </WebSocketContext.Provider>
     );
-}
+};
 
 export const useWebSocketContext = () => useContext(WebSocketContext);
-
-
-
