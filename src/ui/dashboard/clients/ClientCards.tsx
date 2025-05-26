@@ -1,4 +1,4 @@
-import Grid from "@mui/material/Grid2";
+import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import Box from "@mui/material/Box";
@@ -47,7 +47,7 @@ export const ClientCards = (clients: IClient[], editDialogHandler: EditDialogHan
                                         color: 'primary.dark'
                                     }
                                 }}
-                            >{client.Status ?
+                            >{!client.Status ?
                                 <>
                                     <Circle color="success"/>Online<br/>
                                 </>:

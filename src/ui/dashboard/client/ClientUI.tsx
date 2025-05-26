@@ -3,7 +3,7 @@ import {loadShowCaseConfig} from "../components/ConfigLoader.ts";
 import {useParams} from "react-router-dom";
 import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import {useEffect, useState} from "react";
-import Grid from "@mui/material/Grid2";
+import Grid from "@mui/material/Grid";
 import CurrentConfiguration from "./CurrentConfiguration.tsx";
 import CurrentPlaying from "./CurrentPlaying.tsx";
 import UploadModal from "./ContentModal.tsx";

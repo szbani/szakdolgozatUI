@@ -1,10 +1,10 @@
 import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import Typography from "@mui/material/Typography";
-import Grid from "@mui/material/Grid2";
 import {useState} from "react";
 import {ClientEditDialog} from "./ClientEditDialog.tsx";
 import {ClientCards} from "./ClientCards.tsx";
 import Box from "@mui/material/Box";
+import {Grid} from "@mui/material";
 
 export interface IClient {
     Id: number;

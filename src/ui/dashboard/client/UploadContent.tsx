@@ -6,9 +6,8 @@ import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import {useParams} from "react-router-dom";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid2";
 import {green, grey, red} from "@mui/material/colors";
-import {useTheme} from "@mui/material";
+import {Grid, useTheme} from "@mui/material";
 
 const thumbsContainer = {
     display: 'flex',

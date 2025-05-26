@@ -4,7 +4,7 @@ import CardHeader from "@mui/material/CardHeader";
 import {CardActions, CardContent, useMediaQuery} from "@mui/material";
 import {
     closestCenter,
-    DndContext, DragOverlay,
+    DndContext,
     KeyboardSensor,
     PointerSensor,
     useSensor,
