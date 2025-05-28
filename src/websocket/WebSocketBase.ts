@@ -251,16 +251,18 @@ export const Websocket = () => {
 
     const sendClientConfig = (connectionId: string, configJson: string) => invokeHubMethod("SendClientConfig", connectionId, configJson);
     // Client configuration management
-    const setNewConfig = (configJson: string) => invokeHubMethod("SetNewConfig", configJson);
+    const setNewDisplayConfig = (configJson: string) => invokeHubMethod("SetNewDisplayConfig", configJson);
     const changeFileOrder = (fileName: string, newOrder: number) => invokeHubMethod("ChangeFileOrder", fileName, newOrder);
     const deleteFiles = (fileNames: string[]) => invokeHubMethod("DeleteFiles", fileNames);
 
     // Display management functions
-    const removeDisplay = (macAddress: string) => invokeHubMethod("RemoveDisplay", macAddress);
-    const registerDisplay = (ipaddress: string) => invokeHubMethod("RegisterDisplay",ipaddress);
-    const wakeOnLanDisplay = (macAddress: string) => invokeHubMethod("WakeOnLanDisplay", macAddress);
-    const restartDisplay = (macAddress: string) => invokeHubMethod("RestartDisplay", macAddress);
-    const shutdownDisplay = (macAddress: string) => invokeHubMethod("ShutdownDisplay", macAddress);
+    const removeDisplay = (displayId: string) => invokeHubMethod("RemoveDisplay", displayId);
+    const registerDisplay = (ipAddress: string, kioskName: string) => invokeHubMethod("RegisterDisplay",ipAddress, kioskName);
+    const wakeOnLanDisplay = (displayId: string) => invokeHubMethod("WakeOnLanDisplay", displayId);
+    const restartDisplay = (displayId: string) => invokeHubMethod("RestartDisplay", displayId);
+    const shutdownDisplay = (displayId: string) => invokeHubMethod("ShutdownDisplay", displayId);
+    const editDisplay = (displayId: string, nickName: string, description: string, macAddress: string | null) => invokeHubMethod("EditDisplay", displayId, nickName, description, macAddress);
+
     // Admin management functions
     const updateAdminTable = (id: string,username: string, password: string, email: string) => invokeHubMethod("UpdateAdminTable", id, username, password, email);
     const deleteAdminUser = (id: string) => invokeHubMethod("DeleteAdminUser", id);
@@ -303,6 +305,7 @@ export const Websocket = () => {
         wakeOnLanDisplay,
         restartDisplay,
         shutdownDisplay,
+        editDisplay,
         updateAdminTable,
         deleteAdminUser,
         logout

@@ -34,7 +34,7 @@ const Transition = forwardRef(function Transition(
 export const ClientEditDialog = (props: ClientEditDialogProps) => {
 
     // @ts-ignore
-    const {sendMessage} = useWebSocketContext();
+    const {editDisplay} = useWebSocketContext();
     const [nameToSend, setNameToSend] = useState<string>(props.client.NickName || '');
     const [descriptionToSend, setDescriptionToSend] = useState<string>(props.client.Description || '');
     const [macAddressToSend, setMacAddressToSend] = useState<string>('');
@@ -73,15 +73,7 @@ export const ClientEditDialog = (props: ClientEditDialogProps) => {
 
     const handleSave = () => {
         if (!errorCheck()) {
-            props.setOpen(false);
-            const jsonToSend = JSON.stringify({
-                type: 'ModifyRegisteredDisplay',
-                id: props.client.Id,
-                nickName: nameToSend,
-                description: descriptionToSend,
-                macAddress: editMacAddress ? macAddressToSend : null
-            });
-            sendMessage(jsonToSend);
+            editDisplay(props.client.Id, nameToSend,descriptionToSend, editMacAddress ? macAddressToSend : null);
         }
     }
 
