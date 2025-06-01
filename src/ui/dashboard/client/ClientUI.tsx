@@ -12,14 +12,14 @@ import ScheduleModal from "./ScheduleModal.tsx";
 type ObjectFit = "contain" | "cover" | "fill" | "none" | "scale-down";
 
 export interface slideShowProps {
-    mediaType: string,
-    clientId: string,
-    fileNames: string[],
+    mediaType?: string,
+    kioskName: string,
+    fileNames?: string[],
     transitionStyle?: string,
     transitionDuration?: number,
     interval?: number,
     objectFit?: ObjectFit,
-    changeTime: string,
+    schedule: string,
 }
 
 export interface changeTimesData {
@@ -37,7 +37,7 @@ const CurrentActions = ({slideShowConfig, setChangeTime, changeTimes}) => {
                 </Grid>
                 <Grid size={{xs: 12, sm: 12, md: 6, lg: 5.5, xl: 5}}>
                     <CurrentConfiguration {...slideShowConfig}></CurrentConfiguration>
-                    <ScheduleModal clientId={slideShowConfig.clientId} selectedTime={slideShowConfig.changeTime} setTime={setChangeTime}
+                    <ScheduleModal kioskName={slideShowConfig.kioskName}  setTime={setChangeTime} selectedTime={slideShowConfig.schedule}
                                    times={changeTimes}></ScheduleModal>
                     <UploadModal {...slideShowConfig}></UploadModal>
                 </Grid>
@@ -57,13 +57,13 @@ const ClientUI = () => {
     const {clientId} = useParams() || "";
     const [slideShowConfig, setSlideShowConfig] = useState<slideShowProps>({
         mediaType: "image",
-        clientId: clientId || "",
+        kioskName: clientId || "",
         transitionStyle: "slide",
         transitionDuration: 1,
         interval: 5,
         objectFit: "fill",
         fileNames: [],
-        changeTime: changeTime,
+        schedule: changeTime,
     });
 
     useEffect(() => {
@@ -148,7 +148,7 @@ const ClientUI = () => {
                     setSlideShowConfig({
                         // @ts-ignore
                         mediaType: config?.[fileNamesTime].mediaType,
-                        clientId: userId,
+                        kioskName: userId,
                         // @ts-ignore
                         fileNames: config?.[fileNamesTime].paths,
                         transitionStyle: config?.transitionStyle,
@@ -156,17 +156,17 @@ const ClientUI = () => {
                         interval: config?.imageInterval,
                         // @ts-ignore
                         objectFit: config?.imageFit,
-                        changeTime: fileNamesTime,
+                        schedule: fileNamesTime,
                     });
                     // @ts-ignore
                 } else if (config?.[fileNamesTime].mediaType === "video") {
                     setSlideShowConfig({
                         // @ts-ignore
                         mediaType: config?.[fileNamesTime].mediaType,
-                        clientId: userId,
+                        kioskName: userId,
                         // @ts-ignore
                         fileNames: config?.[fileNamesTime].paths,
-                        changeTime: fileNamesTime,
+                        schedule: fileNamesTime,
                     });
                 }
             } else if (config !== null) {
@@ -176,7 +176,7 @@ const ClientUI = () => {
                         setSlideShowConfig({
                             // @ts-ignore
                             mediaType: config?.[changeTime].mediaType,
-                            clientId: userId,
+                            kioskName: userId,
                             // @ts-ignore
                             fileNames: config?.[changeTime].paths,
                             transitionStyle: config?.transitionStyle,
@@ -184,17 +184,17 @@ const ClientUI = () => {
                             interval: config?.imageInterval,
                             // @ts-ignore
                             objectFit: config?.imageFit,
-                            changeTime: changeTime,
+                            schedule: changeTime,
                         });
                         // @ts-ignore
                     } else if (config?.[changeTime].mediaType === "video") {
                         setSlideShowConfig({
                             // @ts-ignore
                             mediaType: config?.[changeTime].mediaType,
-                            clientId: userId,
+                            kioskName: userId,
                             // @ts-ignore
                             fileNames: config?.[changeTime].paths,
-                            changeTime: changeTime,
+                            schedule: changeTime,
                         });
                     }
                 }
@@ -202,13 +202,13 @@ const ClientUI = () => {
             else {
                 setSlideShowConfig({
                     mediaType: "image",
-                    clientId: userId,
+                    kioskName: userId,
                     transitionStyle: "slide",
                     transitionDuration: 1,
                     interval: 5,
                     objectFit: "fill",
                     fileNames: [],
-                    changeTime: "default",
+                    schedule: "default",
                 });
             }
             setFirstLoad(false);

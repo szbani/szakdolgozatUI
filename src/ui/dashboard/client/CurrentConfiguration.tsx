@@ -12,7 +12,7 @@ import {slideShowProps} from "./ClientUI.tsx";
 import FormControl from "@mui/material/FormControl";
 
 const CurrentConfiguration = (config: slideShowProps) => {
-    const {sendMessage} = useWebSocketContext();
+    const {setNewDisplayConfig} = useWebSocketContext();
     const [mediaType, setMediaType] = useState<string>('');
 
     //configuration handlers
@@ -50,17 +50,14 @@ const CurrentConfiguration = (config: slideShowProps) => {
     const handleSaveConfiguration = () => {
         console.log('Save Configuration');
         const jsonToSend = JSON.stringify({
-            type: 'ModifyShowcaseConfiguration',
-            targetUser: config.clientId,
-            mediaType: mediaType,
+            kioskName: config.kioskName,
             transitionStyle: transitionStyle,
             transitionDuration: transitionDuration,
             imageFit: imageFit,
             imageInterval: imageInterval,
-            fileNames: config.fileNames
         });
 
-        sendMessage(jsonToSend);
+        setNewDisplayConfig(jsonToSend);
 
     }
 
@@ -99,7 +96,7 @@ const CurrentConfiguration = (config: slideShowProps) => {
                         <MenuItem value={"slide"}>slide</MenuItem>
                         <MenuItem value={"slicer"}>Slicer</MenuItem>
                         <MenuItem value={"shutters"}>Shutters</MenuItem>
-                        <MenuItem value={"creative"}>Creative</MenuItem>
+                        {/*<MenuItem value={"creative"}>Creative</MenuItem>*/}
                     </Select>
                 </FormControl>
                 <Box width={250}>

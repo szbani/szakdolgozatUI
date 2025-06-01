@@ -56,7 +56,7 @@ const SortableItem = (props) => {
 const OrderContent = (props: slideShowProps) => {
     const [activeId, setActiveId] = useState(null);
     const [fileOrder, setFileOrder] = useState(props.fileNames);
-    const {sendMessage} = useWebSocketContext();
+    const {changeFileOrder} = useWebSocketContext();
 
     useEffect(() => {
         setFileOrder(props.fileNames);
@@ -99,14 +99,7 @@ const OrderContent = (props: slideShowProps) => {
     }
 
     function handleOrderChange() {
-        const jsonToSend = {
-            type: 'modifyImageOrder',
-            targetUser: props.clientId,
-            fileNames: fileOrder,
-            changeTime: props.changeTime,
-        }
-        // console.log('Sending:', jsonToSend);
-        sendMessage(JSON.stringify(jsonToSend));
+        changeFileOrder(props.kioskName, fileOrder, props.schedule);
     }
 
     const cardTitle = () => {
@@ -141,8 +134,8 @@ const OrderContent = (props: slideShowProps) => {
                         id={'image-list'}
                     >
                         {fileOrder.map((fileName) => {
-                            return <SortableItem active={activeId==fileName} clientId={props.clientId} fileName={fileName}
-                                                 changeTime={props.changeTime}></SortableItem>
+                            return <SortableItem active={activeId==fileName} clientId={props.kioskName} fileName={fileName}
+                                                 changeTime={props.schedule}></SortableItem>
                         })}
                     </SortableContext>
                 </DndContext>

@@ -16,7 +16,7 @@ export const ClientWebSocket = () => {
             const config = await loadConfig();
             const kioskName = searchParams.get('username');
 
-            if (!kioskName || !config?.websocket) {
+            if (!kioskName || !config?.webAppUri) {
                 console.error('Cannot connect to SignalR: Username or API URL missing in config.');
                 return;
             }
@@ -34,7 +34,7 @@ export const ClientWebSocket = () => {
                 }
             }
 
-            const hubUrl = `${config.websocket}/clienthub`;
+            const hubUrl = `${config.webAppUri}/clienthub`;
 
             const connection = new HubConnectionBuilder()
                 .withUrl(hubUrl, {

@@ -22,9 +22,9 @@ import {changeTimesData} from "./ClientUI.tsx";
 import 'dayjs/locale/hu.js';
 
 // @ts-ignore
-const ScheduleModal = ({clientId, setTime, selectedTime, times}) => {
+const ScheduleModal = ({kioskName, setTime, selectedTime, times}) => {
     // @ts-ignore
-    const {sendMessage} = useWebSocketContext();
+    const {addSchedule, deleteSchedule} = useWebSocketContext();
 
     const handleChange = (event: SelectChangeEvent) => {
         setTime(event.target.value);
@@ -55,26 +55,15 @@ const ScheduleModal = ({clientId, setTime, selectedTime, times}) => {
 
     const handleUpload = () => {
         if (start.toString() !== "" && end.toString() !== "" && start < end) {
-            const jsonToSend = {
-                type: "AddSchedule",
-                targetUser: clientId,
-                start: start,
-                end: end
-            }
             handleCloseDialog();
-            setChangeTimes([{start: start, end: end}, ...changeTimes]);
-            sendMessage(JSON.stringify(jsonToSend));
+            addSchedule(kioskName,start,end);
+            setChangeTimes([...changeTimes, {start: start, end: end}]);
         }
     }
 
     const handleDelete = () => {
         if (selectedTime != "default") {
-            const jsonToSend = {
-                type: "DeleteSchedule",
-                targetUser: clientId,
-                changeTime: selectedTime
-            }
-            sendMessage(JSON.stringify(jsonToSend));
+            deleteSchedule(kioskName, selectedTime);
             setTime("default");
             setChangeTimes(changeTimes.filter(time => time.start !== selectedTime));
         }

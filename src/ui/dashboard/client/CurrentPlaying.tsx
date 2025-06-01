@@ -18,7 +18,7 @@ const CurrentPlaying = (slideShowConfig?: slideShowProps) => {
         }
     }, [slideShowConfig.mediaType, slideShowConfig.fileNames]);
 
-    const changeTimeString = slideShowConfig?.changeTime?.replace(":", "_");
+    const changeTimeString = slideShowConfig?.schedule?.replace(":", "_");
 
     return <Card sx={{minHeight: {xs: 320, md: 470, lg: 700}}}>
         <CardHeader

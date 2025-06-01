@@ -111,8 +111,8 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
                         </Stepper>
                         <Box position={'relative'} height={'90%'} width={'100%'}>
                             {activeStep === 0 ?
-                                <DeleteContent fileNames={props.fileNames} changeTime={props.changeTime}
-                                               clientId={props.clientId}/>
+                                <DeleteContent fileNames={props.fileNames} changeTime={props.schedule}
+                                               clientId={props.kioskName}/>
                                 : activeStep === 1
                                     ? <Card
                                         sx={{
@@ -159,14 +159,14 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
                                                 <UploadContent
                                                     acceptedFileType={'image'}
                                                     isPlaylist={false}
-                                                    changeTime={props.changeTime}
+                                                    changeTime={props.schedule}
                                                 />
                                             </TabPanel>
                                             <TabPanel value={1} sx={{height:"92%"}}>
                                                 <UploadContent
                                                     acceptedFileType={'video'}
                                                     isPlaylist={false}
-                                                    changeTime={props.changeTime}
+                                                    changeTime={props.schedule}
                                                 />
                                             </TabPanel>
                                         </TabContext>

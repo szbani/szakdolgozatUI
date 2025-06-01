@@ -61,7 +61,7 @@ export const Websocket = () => {
             }
 
             const config = await loadConfig();
-            if (!config?.websocket) {
+            if (!config?.webAppUri) {
                 console.error('Cannot connect to SignalR: Web API URL missing in config.');
                 return;
             }
@@ -78,7 +78,7 @@ export const Websocket = () => {
                 }
             }
 
-            const hubUrl = `${config.websocket}/adminhub`;
+            const hubUrl = `${config.webAppUri}/adminhub`;
 
             const connection = new HubConnectionBuilder()
                 .withUrl(hubUrl, {
@@ -252,8 +252,10 @@ export const Websocket = () => {
     const sendClientConfig = (connectionId: string, configJson: string) => invokeHubMethod("SendClientConfig", connectionId, configJson);
     // Client configuration management
     const setNewDisplayConfig = (configJson: string) => invokeHubMethod("SetNewDisplayConfig", configJson);
-    const changeFileOrder = (fileName: string, newOrder: number) => invokeHubMethod("ChangeFileOrder", fileName, newOrder);
-    const deleteFiles = (fileNames: string[]) => invokeHubMethod("DeleteFiles", fileNames);
+    const addSchedule = (kioskName : string, changeStart: string, changeEnd : string) => invokeHubMethod("AddSchedule", kioskName, changeStart, changeEnd);
+    const deleteSchedule = (kioskName : string, changeStart: string) => invokeHubMethod("RemoveSchedule", kioskName, changeStart);
+    const changeFileOrder = (kioskName: string, fileNames: string[], schedule: string) => invokeHubMethod("ChangeFileOrder", kioskName, fileNames, schedule);
+    const deleteFiles = (kioskName: string, schedule: string,fileNames: string[]) => invokeHubMethod("DeleteFiles",kioskName, schedule, fileNames);
 
     // Display management functions
     const removeDisplay = (displayId: string) => invokeHubMethod("RemoveDisplay", displayId);
@@ -288,6 +290,9 @@ export const Websocket = () => {
         accountInformation,
         fileNames,
         readyState,
+        setSnackbarProps,
+        snackbarProps,
+        setSnackbarOpen,
         getConnectedUsers,
         getAccountInformation,
         registeredDisplays,
@@ -299,7 +304,12 @@ export const Websocket = () => {
         newConfig,
         getAdminList,
         admins,
+        addSchedule,
+        deleteSchedule,
+        setNewDisplayConfig,
         sendClientConfig,
+        changeFileOrder,
+        deleteFiles,
         removeDisplay,
         registerDisplay,
         wakeOnLanDisplay,

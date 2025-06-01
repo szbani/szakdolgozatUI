@@ -39,13 +39,13 @@ const ShowCase = () => {
     const socket = ClientWebSocket();
     const [slideShowConfig, setSlideShowConfig] = useState<slideShowProps>({
         mediaType: "image",
-        clientId: "",
+        kioskName: "",
         fileNames: [],
         transitionStyle: "slide",
         transitionDuration: 1,
         interval: 5000,
         objectFit: "fill",
-        changeTime: "default"
+        schedule: "default"
     });
 
     let now = new Date();
@@ -175,7 +175,7 @@ const ShowCase = () => {
                 if (config?.[fileNamesTime].mediaType === "image") {
                     setSlideShowConfig({
                         mediaType: "image",
-                        clientId: userId,
+                        kioskName: userId,
                         // @ts-ignore
                         fileNames: config?.[fileNamesTime].paths,
                         transitionStyle: config?.transitionStyle,
@@ -183,16 +183,16 @@ const ShowCase = () => {
                         interval: config?.imageInterval,
                         // @ts-ignore
                         objectFit: config?.imageFit,
-                        changeTime: fileNamesTime,
+                        schedule: fileNamesTime,
                     });
                     // @ts-ignore
                 } else if (config?.[fileNamesTime].mediaType === "video") {
                     setSlideShowConfig({
                         mediaType: "video",
-                        clientId: userId,
+                        kioskName: userId,
                         // @ts-ignore
                         fileNames: config?.[fileNamesTime].paths,
-                        changeTime: fileNamesTime,
+                        schedule: fileNamesTime,
                     });
                 }
 
@@ -205,13 +205,13 @@ const ShowCase = () => {
 
     return (
         <Box sx={{cursor: "none", width: '100%', height: windowSize}}>
-            {slideShowConfig.fileNames && slideShowConfig.fileNames.length > 0 && slideShowConfig.clientId !== '' && slideShowConfig.mediaType === "image" ?
+            {slideShowConfig.fileNames && slideShowConfig.fileNames.length > 0 && slideShowConfig.kioskName !== '' && slideShowConfig.mediaType === "image" ?
                 <ShowCaseSwiper
                     {...slideShowConfig}
                 /> : null}
-            {slideShowConfig.fileNames && slideShowConfig.fileNames.length > 0 && slideShowConfig.clientId !== '' && slideShowConfig.mediaType === "video" ?
+            {slideShowConfig.fileNames && slideShowConfig.fileNames.length > 0 && slideShowConfig.kioskName !== '' && slideShowConfig.mediaType === "video" ?
                 <MediaPlayer username={socket.username} fileName={slideShowConfig.fileNames}
-                             changeTime={slideShowConfig.changeTime}/> : null}
+                             changeTime={slideShowConfig.schedule}/> : null}
         </Box>
     )
 }
