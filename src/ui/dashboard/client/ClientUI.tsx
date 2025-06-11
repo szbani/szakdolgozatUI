@@ -7,7 +7,7 @@ import Grid from "@mui/material/Grid";
 import CurrentConfiguration from "./CurrentConfiguration.tsx";
 import CurrentPlaying from "./CurrentPlaying.tsx";
 import UploadModal from "./ContentModal.tsx";
-import ScheduleModal from "./ScheduleModal.tsx";
+import {schedulesData} from "./ScheduleMenu.tsx";
 
 type ObjectFit = "contain" | "cover" | "fill" | "none" | "scale-down";
 
@@ -22,13 +22,8 @@ export interface slideShowProps {
     schedule: string,
 }
 
-export interface changeTimesData {
-    start: string
-    end: string
-}
-
 // @ts-ignore
-const CurrentActions = ({slideShowConfig, setChangeTime, changeTimes}) => {
+const CurrentActions = ({slideShowConfig}) => {
     return (
         <Box marginBottom={4}>
             <Grid container spacing={4}>
@@ -37,8 +32,6 @@ const CurrentActions = ({slideShowConfig, setChangeTime, changeTimes}) => {
                 </Grid>
                 <Grid size={{xs: 12, sm: 12, md: 6, lg: 5.5, xl: 5}}>
                     <CurrentConfiguration {...slideShowConfig}></CurrentConfiguration>
-                    <ScheduleModal kioskName={slideShowConfig.kioskName}  setTime={setChangeTime} selectedTime={slideShowConfig.schedule}
-                                   times={changeTimes}></ScheduleModal>
                     <UploadModal {...slideShowConfig}></UploadModal>
                 </Grid>
             </Grid>
@@ -48,12 +41,10 @@ const CurrentActions = ({slideShowConfig, setChangeTime, changeTimes}) => {
 
 const ClientUI = () => {
 
-    const [changeTime, setChangeTime] = useState<string>("default");
-    const [changeTimes, setChangeTimes] = useState<changeTimesData[]>([]);
     const [firstLoad, setFirstLoad] = useState<boolean>(true);
 
     // @ts-ignore
-    const {fileNames, setNewConfig, newConfig} = useWebSocketContext();
+    const {schedule,setSchedules, fileNames, setNewConfig, newConfig} = useWebSocketContext();
     const {clientId} = useParams() || "";
     const [slideShowConfig, setSlideShowConfig] = useState<slideShowProps>({
         mediaType: "image",
@@ -63,7 +54,7 @@ const ClientUI = () => {
         interval: 5,
         objectFit: "fill",
         fileNames: [],
-        schedule: changeTime,
+        schedule: schedule,
     });
 
     useEffect(() => {
@@ -77,7 +68,7 @@ const ClientUI = () => {
     useEffect(() => {
         // @ts-ignore
         loadConfig(clientId);
-    }, [changeTime]);
+    }, [schedule]);
 
 
     const loadConfig = async (userId: string) => {
@@ -87,51 +78,9 @@ const ClientUI = () => {
             const config = await loadShowCaseConfig(userId);
             console.log('config:', config);
             if (config !== null && firstLoad) {
-                let fileNamesTime = "default";
                 if (config.changeTimes.length > 0) {
-                    const timesArray: changeTimesData[] = [];
+                    const timesArray: schedulesData[] = [];
                     for (let i = 0; i < config.changeTimes.length; i++) {
-                        const hour = config.changeTimes[i].split(":").map(Number)[0];
-                        const minute = config.changeTimes[i].split(":").map(Number)[1];
-
-                        const startTime = new Date();
-                        startTime.setHours(hour, minute, 0, 0);
-                        const recurzive = (currentI: number) => {
-                            if (now.getHours() > startTime.getHours() || (now.getHours() === startTime.getHours() && now.getMinutes() >= startTime.getMinutes())) {
-
-                                const current = config.changeTimes[currentI];
-                                // @ts-ignore
-                                const endHour = config?.[current].endTime.split(":").map(Number)[0];
-                                // @ts-ignore
-                                const endMinute = config?.[current].endTime.split(":").map(Number)[1];
-                                const endTime = new Date();
-                                endTime.setHours(endHour, endMinute, 0, 0);
-
-                                if (now.getHours() < endTime.getHours() || (now.getHours() === endTime.getHours() && now.getMinutes() < endTime.getMinutes())) {
-                                    fileNamesTime = config.changeTimes[currentI];
-
-                                    if (currentI < config.changeTimes.length - 1) {
-                                        const nextPlanedChange = config.changeTimes[currentI];
-                                        const hour = nextPlanedChange.split(":").map(Number)[0];
-                                        const minute = nextPlanedChange.split(":").map(Number)[1];
-                                        const nextPlanedChangeTime = new Date();
-                                        nextPlanedChangeTime.setHours(hour, minute, 0, 0);
-                                        // @ts-ignore
-                                        const endhour = config?.[nextPlanedChange].endTime.split(":").map(Number)[0];
-                                        // @ts-ignore
-                                        const endminute = config?.[nextPlanedChange].endTime.split(":").map(Number)[1];
-                                        const nextPlanedChangeEndTime = new Date();
-                                        nextPlanedChangeEndTime.setHours(endhour, endminute, 0, 0);
-
-                                        if (now.getHours() < nextPlanedChangeTime.getHours() || (now.getHours() === nextPlanedChangeTime.getHours() && now.getMinutes() < nextPlanedChangeTime.getMinutes())) {
-                                            // nextTime = nextPlanedChangeTime;
-                                            recurzive(currentI);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        recurzive(i)
                         if (config.changeTimes[i] !== "default") {
                             timesArray.push({
                                 start: config.changeTimes[i],
@@ -140,61 +89,60 @@ const ClientUI = () => {
                             });
                         }
                     }
-                    setChangeTimes(timesArray);
-                    setChangeTime(fileNamesTime);
+                    setSchedules(timesArray);
                 }
-                // @ts-ignore
-                if (config?.[fileNamesTime].mediaType === "image") {
+
+                if (config?.['default'].mediaType === "image") {
                     setSlideShowConfig({
                         // @ts-ignore
-                        mediaType: config?.[fileNamesTime].mediaType,
+                        mediaType: config?.['default'].mediaType,
                         kioskName: userId,
                         // @ts-ignore
-                        fileNames: config?.[fileNamesTime].paths,
+                        fileNames: config?.['default'].paths,
                         transitionStyle: config?.transitionStyle,
                         transitionDuration: config?.transitionDuration,
                         interval: config?.imageInterval,
                         // @ts-ignore
                         objectFit: config?.imageFit,
-                        schedule: fileNamesTime,
+                        schedule: 'default',
                     });
                     // @ts-ignore
-                } else if (config?.[fileNamesTime].mediaType === "video") {
+                } else if (config?.['default'].mediaType === "video") {
                     setSlideShowConfig({
                         // @ts-ignore
-                        mediaType: config?.[fileNamesTime].mediaType,
+                        mediaType: config?.['default'].mediaType,
                         kioskName: userId,
                         // @ts-ignore
-                        fileNames: config?.[fileNamesTime].paths,
-                        schedule: fileNamesTime,
+                        fileNames: config?.['default'].paths,
+                        schedule: 'default',
                     });
                 }
             } else if (config !== null) {
-                if (config.changeTimes.includes(changeTime)) {
+                if (config.changeTimes.includes(schedule)) {
                     // @ts-ignore
-                    if (config?.[changeTime].mediaType === "image") {
+                    if (config?.[schedule].mediaType === "image") {
                         setSlideShowConfig({
                             // @ts-ignore
-                            mediaType: config?.[changeTime].mediaType,
+                            mediaType: config?.[schedule].mediaType,
                             kioskName: userId,
                             // @ts-ignore
-                            fileNames: config?.[changeTime].paths,
+                            fileNames: config?.[schedule].paths,
                             transitionStyle: config?.transitionStyle,
                             transitionDuration: config?.transitionDuration,
                             interval: config?.imageInterval,
                             // @ts-ignore
                             objectFit: config?.imageFit,
-                            schedule: changeTime,
+                            schedule: schedule,
                         });
                         // @ts-ignore
-                    } else if (config?.[changeTime].mediaType === "video") {
+                    } else if (config?.[schedule].mediaType === "video") {
                         setSlideShowConfig({
                             // @ts-ignore
-                            mediaType: config?.[changeTime].mediaType,
+                            mediaType: config?.[schedule].mediaType,
                             kioskName: userId,
                             // @ts-ignore
-                            fileNames: config?.[changeTime].paths,
-                            schedule: changeTime,
+                            fileNames: config?.[schedule].paths,
+                            schedule: schedule,
                         });
                     }
                 }
@@ -221,8 +169,6 @@ const ClientUI = () => {
         <Box>
             <CurrentActions
                 slideShowConfig={slideShowConfig}
-                setChangeTime={setChangeTime}
-                changeTimes={changeTimes}
             />
         </Box>
     )

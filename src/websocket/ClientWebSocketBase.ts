@@ -42,10 +42,10 @@ export const ClientWebSocket = () => {
                 })
                 .withAutomaticReconnect({
                     nextRetryDelayInMilliseconds: retryContext => {
-                        if (retryContext.elapsedMilliseconds < 60000) {
+                        if (retryContext.elapsedMilliseconds < 120000) {
                             return Math.random() * 5000;
                         }
-                        return null;
+                        return 30000;
                     }
                 })
                 .configureLogging(LogLevel.Information)

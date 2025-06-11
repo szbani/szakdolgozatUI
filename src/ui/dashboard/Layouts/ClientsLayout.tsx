@@ -5,6 +5,8 @@ import Breadcrumbs from "@mui/material/Breadcrumbs";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import Link from "@mui/material/Link";
 import {useEffect, useState} from "react";
+import SpeedDialMenu from "../client/SpeedDialMenu.tsx";
+import {ScheduleMenu} from "../client/ScheduleMenu.tsx";
 
 const linkStyle = {
     p: 1,
@@ -32,7 +34,7 @@ const ClientsLayout = () => {
 
     return (
         <Box>
-            <Box sx={{display: 'flex', alignItems: 'center'}}>
+            <Box sx={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
                 <Breadcrumbs
                     aria-label="breadcrumbs"
                     separator={<ChevronRightRoundedIcon fontSize="large"/>}
@@ -49,7 +51,7 @@ const ClientsLayout = () => {
                         to={'/displays'}
                         sx={linkStyle}
                     >
-                        <Laptop sx={{marginRight:"4px",fontSize:"inherit"}}/>
+                        <Laptop sx={{marginRight: "4px", fontSize: "inherit"}}/>
                         Displays
                     </Link>
                     {display !== "" ?
@@ -57,16 +59,24 @@ const ClientsLayout = () => {
                             // color={"secondary"}
                             component={NavLink}
                             sx={linkStyle}
-                                    to={'/displays/client/' + params.clientId}>
+                            to={'/displays/client/' + params.clientId}>
                             {display}
                         </Link> : null
                     }
                 </Breadcrumbs>
+                {display !== "" ?
+                    <ScheduleMenu kioskName={params.clientId} />
+                    : null
+                }
             </Box>
             <Box
                 sx={{mt: 1.5}}
             >
                 <Outlet/>
+                {display !== "" ?
+                    <SpeedDialMenu></SpeedDialMenu>
+                    : null
+                }
             </Box>
         </Box>
     )

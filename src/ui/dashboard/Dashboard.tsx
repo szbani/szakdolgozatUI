@@ -28,14 +28,14 @@ export default function Dashboard() {
                         pt: {
                             xs: 'calc(12px + var(--Header-height))',
                             sm: 'calc(12px + var(--Header-height))',
-                            md: 3,
+                            // md: 3,
                         },
-                        pb: {xs: 2, sm: 2, md: 3},
+                        pb: {xs: 2, sm: 2, md: 1},
                         flex: 1,
                         display: 'flex',
                         flexDirection: 'column',
                         minWidth: 0,
-                        height: '100dvh',
+                        height: '100%',
                         gap: 1,
                     }}
                 >

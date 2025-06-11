@@ -3,7 +3,8 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { HubConnectionBuilder, LogLevel, HubConnection } from "@microsoft/signalr";
 import { SnackbarProps } from "../ui/dashboard/components/Snackbars.tsx";
-import { loadConfig } from "../config.ts"; // Assuming loadConfig is available
+import { loadConfig } from "../config.ts";
+import {schedulesData} from "../ui/dashboard/client/ScheduleMenu.tsx";
 
 interface AccountInformation {
     id: string;
@@ -20,6 +21,8 @@ export const Websocket = () => {
     const [registeredDisplays, setRegisteredDisplays] = useState<any[]>([]); // Use any[] for now, or define a DisplayStatus interface
     const [unRegisteredDisplays, setUnRegisteredDisplays] = useState<any[]>([]); // Use any[] for now
     const [uploading, setUploading] = useState<boolean>(false);
+    const [schedule, setSchedule] = useState<string>('default');
+    const [schedules, setSchedules] = useState<schedulesData[]>([]);
     const [fileNames, setFileNames] = useState<string[]>([]);
     const [admins, setAdmins] = useState<string[]>([]); // Assuming a list of usernames or IDs
     const [newConfig, setNewConfig] = useState<boolean>(false);
@@ -86,10 +89,10 @@ export const Websocket = () => {
                 })
                 .withAutomaticReconnect({
                     nextRetryDelayInMilliseconds: retryContext => {
-                        if (retryContext.elapsedMilliseconds < 60000) {
+                        if (retryContext.elapsedMilliseconds < 120000) {
                             return Math.random() * 5000;
                         }
-                        return null;
+                        return 30000;
                     }
                 })
                 .configureLogging(LogLevel.Information)
@@ -138,7 +141,6 @@ export const Websocket = () => {
             connection.on("ConfigUpdated", () => {
                 console.log('Received ConfigUpdated notification');
                 setNewConfig(true);
-                // Optionally show a snackbar for config update
                 setSnackbarOpen(true);
                 setSnackbarProps({
                     setOpen: setSnackbarOpen,
@@ -252,10 +254,13 @@ export const Websocket = () => {
     const sendClientConfig = (connectionId: string, configJson: string) => invokeHubMethod("SendClientConfig", connectionId, configJson);
     // Client configuration management
     const setNewDisplayConfig = (configJson: string) => invokeHubMethod("SetNewDisplayConfig", configJson);
-    const addSchedule = (kioskName : string, changeStart: string, changeEnd : string) => invokeHubMethod("AddSchedule", kioskName, changeStart, changeEnd);
-    const deleteSchedule = (kioskName : string, changeStart: string) => invokeHubMethod("RemoveSchedule", kioskName, changeStart);
     const changeFileOrder = (kioskName: string, fileNames: string[], schedule: string) => invokeHubMethod("ChangeFileOrder", kioskName, fileNames, schedule);
     const deleteFiles = (kioskName: string, schedule: string,fileNames: string[]) => invokeHubMethod("DeleteFiles",kioskName, schedule, fileNames);
+
+    // Schedule management functions
+    const addSchedule = (kioskName : string, changeStart: string, changeEnd : string) => invokeHubMethod("AddSchedule", kioskName, changeStart, changeEnd);
+    const editSchedule = (kioskName : string, originalStart: string, changeStart: string, changeEnd: string) => invokeHubMethod("EditSchedule", kioskName, originalStart, changeStart, changeEnd);
+    const deleteSchedule = (kioskName : string, changeStart: string) => invokeHubMethod("RemoveSchedule", kioskName, changeStart);
 
     // Display management functions
     const removeDisplay = (displayId: string) => invokeHubMethod("RemoveDisplay", displayId);
@@ -289,6 +294,10 @@ export const Websocket = () => {
     return {
         accountInformation,
         fileNames,
+        schedule,
+        setSchedule,
+        schedules,
+        setSchedules,
         readyState,
         setSnackbarProps,
         snackbarProps,
@@ -305,6 +314,7 @@ export const Websocket = () => {
         getAdminList,
         admins,
         addSchedule,
+        editSchedule,
         deleteSchedule,
         setNewDisplayConfig,
         sendClientConfig,

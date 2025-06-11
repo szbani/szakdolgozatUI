@@ -6,6 +6,7 @@ import {Key, useEffect, useRef} from "react";
 import Card from "@mui/material/Card";
 import {slideShowProps} from "./ClientUI.tsx";
 import ShowCaseSwiper from "../../showcase/ShowCaseSwiper.tsx";
+import SpeedDialMenu from "./SpeedDialMenu.tsx";
 
 
 const CurrentPlaying = (slideShowConfig?: slideShowProps) => {
