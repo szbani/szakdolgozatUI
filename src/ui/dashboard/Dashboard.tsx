@@ -35,7 +35,6 @@ export default function Dashboard() {
                         display: 'flex',
                         flexDirection: 'column',
                         minWidth: 0,
-                        height: '100%',
                         gap: 1,
                     }}
                 >

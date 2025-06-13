@@ -6,7 +6,6 @@ import {Key, useEffect, useRef} from "react";
 import Card from "@mui/material/Card";
 import {slideShowProps} from "./ClientUI.tsx";
 import ShowCaseSwiper from "../../showcase/ShowCaseSwiper.tsx";
-import SpeedDialMenu from "./SpeedDialMenu.tsx";
 
 
 const CurrentPlaying = (slideShowConfig?: slideShowProps) => {
@@ -21,16 +20,18 @@ const CurrentPlaying = (slideShowConfig?: slideShowProps) => {
 
     const changeTimeString = slideShowConfig?.schedule?.replace(":", "_");
 
-    return <Card sx={{minHeight: {xs: 320, md: 470, lg: 700}}}>
+    return <Card sx={{ position:'relative', display:'flex', flexDirection: 'column', height: '100%', width: '100%', overflow: 'hidden'}}>
         <CardHeader
             title={<Typography
-                fontSize={24}
-                fontWeight={"bold"}>
-                Currently selected schedule's content
+                fontSize={20}
+            fontWeight={600}>
+                Preview of {slideShowConfig?.kioskName}
             </Typography>}
-            sx={{padding: 2, paddingBottom: 0}}
+            sx={{padding: 2, paddingBottom: 0, flex:'0 0 auto', position: 'relative'}}
         />
-        <CardContent sx={{height: {xs: 320, md: 470, lg: 700}}}>
+        <CardContent
+            sx={{flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'relative'}}
+        >
             {
                 slideShowConfig?.fileNames && slideShowConfig?.fileNames.length == 0 ?
                     <p>No content currently shown.</p> :

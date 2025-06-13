@@ -156,14 +156,14 @@ const ScheduleAddModal = ({open, setOpen, kioskName}) => {
         <Dialog
             open={open}
             onClose={handleCloseDialog}
-            aria-labelledby="alert-dialog-title"
-            aria-describedby="alert-dialog-description"
+            aria-labelledby="add-schedule-dialog-title"
+            aria-describedby="add-schedule-dialog-description"
         >
-            <DialogTitle id="alert-dialog-title">
+            <DialogTitle id="add-schedule-dialog-title">
                 {"New ScheduleModal"}
             </DialogTitle>
             <DialogContent sx={{display: "flex", flexDirection: {xs: "column", sm: "row"}}}>
-                <DialogContentText pb={2} pr={1} id="alert-dialog-description">
+                <DialogContentText pb={2} pr={1} id="add-schedule-dialog-description">
                     Select Start and End time for the new schedule
                 </DialogContentText>
                 <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"hu"}>

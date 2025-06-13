@@ -47,7 +47,7 @@ const SortableItem = (props) => {
 
     return (
         <img src={`/displays/${props.clientId}/${props.changeTime.replace(":", "_")}/${props.fileName}`}
-             id={props.fileName} ref={setNodeRef}
+             ref={setNodeRef}
              style={style} {...attributes} {...listeners}
         />
     );
@@ -113,7 +113,7 @@ const OrderContent = (props: slideShowProps) => {
 
     return (
         <Card sx={{height: "100%"}}>
-            <CardHeader sx={{height:"15%"}} title={cardTitle()}/>
+            <CardHeader sx={{height: "15%"}} title={cardTitle()}/>
             <CardContent sx={{
                 display: "flex",
                 height: {xs: "75%", md: "85%"},
@@ -134,15 +134,18 @@ const OrderContent = (props: slideShowProps) => {
                         id={'image-list'}
                     >
                         {fileOrder.map((fileName) => {
-                            return <SortableItem active={activeId==fileName} clientId={props.kioskName} fileName={fileName}
-                                                 changeTime={props.schedule}></SortableItem>
+                            return <Box key={fileName}>
+                                <SortableItem active={activeId == fileName} clientId={props.kioskName}
+                                              fileName={fileName}
+                                              changeTime={props.schedule}></SortableItem>
+                            </Box>
                         })}
                     </SortableContext>
                 </DndContext>
             </CardContent>
-            <CardActions sx={{display: {md:"none"}, height:'10%'}}>
-                <Button sx={{width:{xs:"50%"}}} onClick={() => handleButton(1)}>Move Up</Button>
-                <Button sx={{width:{xs:"50%"}}} onClick={() => handleButton(-1)}>Move Down</Button>
+            <CardActions sx={{display: {md: "none"}, height: '10%'}}>
+                <Button sx={{width: {xs: "50%"}}} onClick={() => handleButton(1)}>Move Up</Button>
+                <Button sx={{width: {xs: "50%"}}} onClick={() => handleButton(-1)}>Move Down</Button>
             </CardActions>
         </Card>
     );

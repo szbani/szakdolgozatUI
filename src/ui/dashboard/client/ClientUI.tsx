@@ -3,11 +3,9 @@ import {loadShowCaseConfig} from "../components/ConfigLoader.ts";
 import {useParams} from "react-router-dom";
 import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import {useEffect, useState} from "react";
-import Grid from "@mui/material/Grid";
-import CurrentConfiguration from "./CurrentConfiguration.tsx";
 import CurrentPlaying from "./CurrentPlaying.tsx";
-import UploadModal from "./ContentModal.tsx";
 import {schedulesData} from "./ScheduleMenu.tsx";
+import SpeedDialMenu from "./SpeedDialMenu.tsx";
 
 type ObjectFit = "contain" | "cover" | "fill" | "none" | "scale-down";
 
@@ -22,29 +20,12 @@ export interface slideShowProps {
     schedule: string,
 }
 
-// @ts-ignore
-const CurrentActions = ({slideShowConfig}) => {
-    return (
-        <Box marginBottom={4}>
-            <Grid container spacing={4}>
-                <Grid size={{xs: 12, sm: 12, md: 6, lg: 6.5, xl: 7}}>
-                    <CurrentPlaying {...slideShowConfig}></CurrentPlaying>
-                </Grid>
-                <Grid size={{xs: 12, sm: 12, md: 6, lg: 5.5, xl: 5}}>
-                    <CurrentConfiguration {...slideShowConfig}></CurrentConfiguration>
-                    <UploadModal {...slideShowConfig}></UploadModal>
-                </Grid>
-            </Grid>
-        </Box>
-    )
-}
-
 const ClientUI = () => {
 
     const [firstLoad, setFirstLoad] = useState<boolean>(true);
 
     // @ts-ignore
-    const {schedule,setSchedules, fileNames, setNewConfig, newConfig} = useWebSocketContext();
+    const {schedule, setSchedules, fileNames, setNewConfig, newConfig} = useWebSocketContext();
     const {clientId} = useParams() || "";
     const [slideShowConfig, setSlideShowConfig] = useState<slideShowProps>({
         mediaType: "image",
@@ -166,10 +147,9 @@ const ClientUI = () => {
     }
 
     return (
-        <Box>
-            <CurrentActions
-                slideShowConfig={slideShowConfig}
-            />
+        <Box height={'inherit'}>
+            <CurrentPlaying {...slideShowConfig}></CurrentPlaying>
+            <SpeedDialMenu slideShowConfig={slideShowConfig}></SpeedDialMenu>
         </Box>
     )
 }

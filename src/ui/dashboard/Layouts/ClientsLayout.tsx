@@ -5,7 +5,6 @@ import Breadcrumbs from "@mui/material/Breadcrumbs";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import Link from "@mui/material/Link";
 import {useEffect, useState} from "react";
-import SpeedDialMenu from "../client/SpeedDialMenu.tsx";
 import {ScheduleMenu} from "../client/ScheduleMenu.tsx";
 
 const linkStyle = {
@@ -33,8 +32,8 @@ const ClientsLayout = () => {
     }, [params.clientId]);
 
     return (
-        <Box>
-            <Box sx={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <Box height={{xs: '75vh' ,md: '85vh'}}>
+            <Box sx={{display: 'flex', alignItems: {xs: 'start', sm:'center'}, justifyContent: 'space-between',rowGap:1 , flexDirection: {xs:'column',sm:'row'}}}>
                 <Breadcrumbs
                     aria-label="breadcrumbs"
                     separator={<ChevronRightRoundedIcon fontSize="large"/>}
@@ -70,13 +69,10 @@ const ClientsLayout = () => {
                 }
             </Box>
             <Box
-                sx={{mt: 1.5}}
+                marginTop={1.5}
+                height={'inherit'}
             >
                 <Outlet/>
-                {display !== "" ?
-                    <SpeedDialMenu></SpeedDialMenu>
-                    : null
-                }
             </Box>
         </Box>
     )
