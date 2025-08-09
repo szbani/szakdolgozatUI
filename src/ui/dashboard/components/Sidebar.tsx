@@ -31,10 +31,10 @@ export default function ResponsiveDrawer() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isClosing, setIsClosing] = useState(false);
     //@ts-ignore
-    const {sendMessage, accountInformation} = useWebSocketContext();
+    const {logout, accountInformation} = useWebSocketContext();
 
     const Logout = () => {
-        sendMessage(JSON.stringify({type: 'Logout'}));
+        logout();
     }
 
     const handleDrawerClose = () => {

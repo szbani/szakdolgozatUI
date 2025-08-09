@@ -49,53 +49,7 @@ export const Client = ({client, index, EditDialogHandler}) => {
     };
 
     // @ts-ignore
-    const {sendMessage} = useWebSocketContext();
-
-    const DisconnectDisplay = (clientId: string) => {
-        setAnchorEl(null);
-        const jsonToSend = JSON.stringify({
-            type: 'Disconnect',
-            targetUser: clientId,
-        });
-        sendMessage(jsonToSend);
-    }
-
-    const RebootDisplay = (clientId: string) => {
-        setAnchorEl(null);
-        const jsonToSend = JSON.stringify({
-            type: 'RebootDisplay',
-            targetUser: clientId,
-        });
-        sendMessage(jsonToSend);
-    }
-
-    const WakeUpDisplay = (NickName: string) => {
-        setAnchorEl(null);
-        const jsonToSend = JSON.stringify({
-            type: 'StartDisplay',
-            targetUser: NickName,
-        });
-        sendMessage(jsonToSend);
-    }
-
-    const unRegisterDisplay = (clientId: string) => {
-        setAnchorEl(null);
-        const jsonToSend = JSON.stringify({
-            type: 'RemoveRegisteredDisplay',
-            targetUser: clientId,
-        });
-        sendMessage(jsonToSend);
-    }
-
-    const RegisterDisplay = (clientId: string) => {
-        setAnchorEl(null);
-        const jsonToSend = JSON.stringify({
-            type: 'RegisterDisplay',
-            targetUser: clientId,
-            displayDescription: "Kiosk",
-        });
-        sendMessage(jsonToSend);
-    }
+    const {registerDisplay, removeDisplay, wakeOnLanDisplay, restartDisplay, shutdownDisplay} = useWebSocketContext();
 
     const handleOpenEditDialog = () => {
         setAnchorEl(null);
@@ -132,7 +86,7 @@ export const Client = ({client, index, EditDialogHandler}) => {
                             <Typography>Edit</Typography>
                         </MenuItem>
                         <MenuItem
-                            onClick={() => WakeUpDisplay(client.NickName)}
+                            onClick={() => wakeOnLanDisplay(client.Id)}
                             sx={{gap: 1}}
                         >
                             <PowerSettingsNew/>
@@ -140,7 +94,7 @@ export const Client = ({client, index, EditDialogHandler}) => {
                         </MenuItem>
                         <Divider sx={{marginBottom: "0px!important"}}/>
                         <MenuItem
-                            onClick={() => unRegisterDisplay(client.NickName)}
+                            onClick={() => removeDisplay(client.Id)}
                             sx={ErrorMenuItemStyle}
                         >
                             <DeleteForever/>
@@ -167,14 +121,14 @@ export const Client = ({client, index, EditDialogHandler}) => {
                             <MenuItem
                                 sx={{paddingBottom: "12px", marginTop: "0px", gap: 1}}
                                 color="danger"
-                                onClick={() => RebootDisplay(client.KioskName)}
+                                onClick={() => restartDisplay(client.Id)}
                             >
                                 <RestartAlt/>
                                 <Typography>Reboot</Typography>
                             </MenuItem>
                             <MenuItem
                                 sx={ErrorMenuItemStyle}
-                                onClick={() => DisconnectDisplay(client.KioskName)}
+                                onClick={() => shutdownDisplay(client.Id)}
                             >
                                 <PowerOff/>
                                 <Typography>ShutDown</Typography>
@@ -189,7 +143,7 @@ export const Client = ({client, index, EditDialogHandler}) => {
                             sx={ErrorMenuStyle}
                         >
                             <MenuItem
-                                onClick={() => RegisterDisplay(client.KioskName)}
+                                onClick={() => registerDisplay(client.IpAddress,client.KioskName)}
                                 sx={{paddingY: "9px", gap: 1}}
                             >
                                 <AddToQueue/>

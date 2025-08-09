@@ -33,7 +33,7 @@ export default function SignInUI() {
                     try {
                         if (config !== null) {
                             console.log('Loading Ws Config');
-                            setLoginUrl(`${config.websocket}/api/auth/login`);
+                            setLoginUrl(`${config.webAppUri}/api/auth/login`);
                         }
                     } catch (error) {
                         console.error('Error Loading config:1:', error);

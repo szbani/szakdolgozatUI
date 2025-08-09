@@ -11,6 +11,7 @@ export interface IClient {
     NickName: string;
     KioskName: string;
     Description: string;
+    ipAddress?: string;
     Status: boolean;
 }
 
@@ -24,6 +25,7 @@ const ClientsUI = () => {
         NickName: "",
         KioskName: "",
         Description: "",
+        ipAddress: "",
         Status: false,
     });
 

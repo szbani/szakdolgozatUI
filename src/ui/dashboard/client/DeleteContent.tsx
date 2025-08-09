@@ -35,7 +35,7 @@ const BoxItem = ({clientId,item,changeTime, active, onClick}) => {
 
 const MediaBox = ({clientId, active, changeTime, setActive, items, setItems, del = 0}) => {
     // @ts-ignore
-    const {sendMessage} = useWebSocketContext();
+    const {deleteFiles} = useWebSocketContext();
 
     let changeTimeDir = changeTime;
     if (changeTimeDir != "default") {
@@ -44,16 +44,9 @@ const MediaBox = ({clientId, active, changeTime, setActive, items, setItems, del
 
     const HandleDelete = () => {
         if (items.length != 0) {
-
-            const jsonToSend = JSON.stringify({
-                "type": "deleteMedia",
-                "targetUser": clientId,
-                "changeTime": changeTime,
-                "fileNames": items
-            });
             // console.log(jsonToSend);
             setItems([]);
-            sendMessage(jsonToSend);
+            deleteFiles(clientId,changeTime,items);
         }
     }
 

@@ -1,19 +1,16 @@
 import Box from '@mui/material/Box';
 import Stepper from '@mui/material/Stepper';
 import Step from '@mui/material/Step';
-import Button from "@mui/material/Button";
 import {Backdrop, CardActions, Fade, Modal, StepButton, Tab, tabClasses} from "@mui/material";
 import {SyntheticEvent, useState} from "react";
 import {UploadContent} from "./UploadContent.tsx";
 import {TabContext, TabList, TabPanel} from "@mui/lab";
 import {Image, Videocam} from "@mui/icons-material";
-import {slideShowProps} from "./ClientUI.tsx";
 import OrderContent from "./OrderContent.tsx";
 import Card from "@mui/material/Card";
-import CardHeader from "@mui/material/CardHeader";
 import DeleteContent from "./DeleteContent.tsx";
 
-const BaseUploadMenuModal = (props: slideShowProps) => {
+const BaseUploadMenuModal = ({slideShowProps, open, setOpen}) => {
 
     const [tabIndex, setTabIndex] = useState(0);
 
@@ -41,11 +38,11 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
         'Select Files to Upload',
     ];
 
-    if (props.mediaType === 'image') {
+    if (slideShowProps.mediaType === 'image') {
         steps.push('Select the order of the files');
     }
 
-    const [activeStep, setActiveStep] = useState(0);
+    const [activeStep, setActiveStep] = useState(1);
 
     // const handleNext = () => {
     //     if (activeStep === steps.length - 1) handleClose();
@@ -60,29 +57,10 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
     //     if (activeStep === 0) handleClose();
     //     else setActiveStep((prevActiveStep) => prevActiveStep - 1);
     // };
-
-    const [open, setOpen] = useState(false);
-    const handleOpen = (page: number) => {
-        setTabIndex(0)
-        setActiveStep(page)
-        setOpen(true)
-    };
     const handleClose = () => setOpen(false);
 
     return (
         <Box>
-            <Card sx={{width: '100%', mt: 2, pb: 2}}>
-                <CardHeader title={"Content Management"} subheader={"Manage the current schedules content."}
-                            sx={{pb: 1}}></CardHeader>
-                <CardActions sx={{display: "block"}}>
-                    <Button sx={{m: "4px!important"}} onClick={() => handleOpen(0)}>Delete Content</Button>
-                    <Button sx={{m: "4px!important"}} onClick={() => handleOpen(1)}>Upload Content</Button>
-                    {
-                        props.mediaType === 'image' &&
-                        <Button sx={{m: "4px!important"}} onClick={() => handleOpen(2)}>Change Image Order</Button>
-                    }
-                </CardActions>
-            </Card>
             <Modal
                 aria-labelledby="transition-modal-title"
                 aria-describedby="transition-modal-description"
@@ -111,8 +89,8 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
                         </Stepper>
                         <Box position={'relative'} height={'90%'} width={'100%'}>
                             {activeStep === 0 ?
-                                <DeleteContent fileNames={props.fileNames} changeTime={props.changeTime}
-                                               clientId={props.clientId}/>
+                                <DeleteContent fileNames={slideShowProps.fileNames} changeTime={slideShowProps.schedule}
+                                               clientId={slideShowProps.kioskName}/>
                                 : activeStep === 1
                                     ? <Card
                                         sx={{
@@ -159,19 +137,19 @@ const BaseUploadMenuModal = (props: slideShowProps) => {
                                                 <UploadContent
                                                     acceptedFileType={'image'}
                                                     isPlaylist={false}
-                                                    changeTime={props.changeTime}
+                                                    changeTime={slideShowProps.schedule}
                                                 />
                                             </TabPanel>
                                             <TabPanel value={1} sx={{height:"92%"}}>
                                                 <UploadContent
                                                     acceptedFileType={'video'}
                                                     isPlaylist={false}
-                                                    changeTime={props.changeTime}
+                                                    changeTime={slideShowProps.schedule}
                                                 />
                                             </TabPanel>
                                         </TabContext>
                                     </Card>
-                                    : <OrderContent {...props}></OrderContent>
+                                    : <OrderContent {...slideShowProps}></OrderContent>
                             }
                         </Box>
                         {/*<Box position={"absolute"} bottom={0} right={0} p={2} gap={2} display={"flex"} justifyContent={"flex-end"} width={"100%"}>*/}

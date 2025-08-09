@@ -19,7 +19,7 @@ const ShowCaseSwiper = (props: slideShowProps) => {
     const [slideStyle, setSlideStyle] = useState("swiper-slide-bg-image");
     const [swiperKey, setSwiperKey] = useState(0);
 
-    const changeTimeString = props.changeTime === "default" ? "default" : props.changeTime.replace(":", "_");
+    const changeTimeString = props.schedule === "default" ? "default" : props.schedule.replace(":", "_");
 
     const getSwiperParameters = () => {
         let effect = "slide";
@@ -77,7 +77,7 @@ const ShowCaseSwiper = (props: slideShowProps) => {
                     <img
                         className={slideStyle}
                         style={{objectFit: props.objectFit}}
-                        src={`/displays/${props.clientId}/${changeTimeString}/${fileName}`}
+                        src={`/displays/${props.kioskName}/${changeTimeString}/${fileName}`}
                         alt={`Slide ${index}`}
                     />
                     {/*<Box className="swiper-slide-content">*/}

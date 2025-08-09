@@ -1,5 +1,5 @@
 interface AppConfig {
-    websocket: string;
+    webAppUri: string;
 }
 
 let config: AppConfig | null = null;
