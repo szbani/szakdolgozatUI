@@ -1,0 +1,14 @@
+{
+    "newSchedule": "New Schedule",
+    "editSchedule": "Edit Schedule",
+    "newScheduleSubtitle": "Select Start and End time for the new schedule",
+    "editScheduleSubtitle": "Select Start and End time for the Schedule: ",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "cancel": "Cancel",
+    "add": "Add Schedule",
+    "delete": "Delete Schedule",
+    "modify": "Modify Schedule",
+    "ok": "Ok",
+    "selectTime": "Select Time"
+}

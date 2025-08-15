@@ -1,7 +1,5 @@
 // @ts-nocheck
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';
 import SaveIcon from '@mui/icons-material/Save';
@@ -12,16 +10,20 @@ import {
     GridRowModes,
     DataGrid,
     GridColDef,
-    GridToolbarContainer,
     GridActionsCellItem,
     GridEventListener,
     GridRowId,
     GridRowModel,
     GridRowEditStopReasons,
-    GridSlotProps,
 } from '@mui/x-data-grid';
 import {useEffect, useRef, useState} from "react";
 import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
+
+import {PersonAdd, Settings} from '@mui/icons-material';
+import {Backdrop} from "@mui/material";
+import SpeedDial from "@mui/material/SpeedDial";
+import SpeedDialAction from "@mui/material/SpeedDialAction";
+import {useTranslation} from "react-i18next";
 
 declare module '@mui/x-data-grid' {
     interface ToolbarPropsOverrides {
@@ -32,35 +34,10 @@ declare module '@mui/x-data-grid' {
     }
 }
 
-function EditToolbar(props: GridSlotProps['toolbar']) {
-    const {setRows, setRowModesModel} = props;
-    const id = useRef(0);
-    const handleClick = () => {
-        // @ts-ignore
-        id.current += 1;
-        const idref = id.current;
-        setRows((oldRows) => [
-            ...oldRows,
-            {id: idref, name: '', age: '', role: '', isNew: true},
-        ]);
-        setRowModesModel((oldModel) => ({
-            ...oldModel,
-            [idref]: {mode: GridRowModes.Edit, fieldToFocus: 'UserName'},
-        }));
-    };
-
-    return (
-        <GridToolbarContainer>
-            <Button color="primary" startIcon={<AddIcon/>} onClick={handleClick}>
-                Add record
-            </Button>
-        </GridToolbarContainer>
-    );
-}
-
 const AccountTable = () => {
     // @ts-ignore
     const {updateAdminTable, deleteAdminUser, admins, getAdminList} = useWebSocketContext();
+    const { t, i18n } = useTranslation('accounts');
 
     const [rows, setRows] = useState([]);
     const [rowModesModel, setRowModesModel] = useState<GridRowModesModel>({});
@@ -161,7 +138,7 @@ const AccountTable = () => {
     const columns: GridColDef[] = [
         {
             field: 'id',
-            headerName: 'ID',
+            headerName: t('id'),
             type: 'string',
             width: 220,
             align: 'left',
@@ -170,7 +147,7 @@ const AccountTable = () => {
         },
         {
             field: 'UserName',
-            headerName: 'UserName',
+            headerName: t('username'),
             type: 'string',
             width: 180,
             align: 'left',
@@ -179,14 +156,14 @@ const AccountTable = () => {
         },
         {
             field: 'Email',
-            headerName: 'Email',
+            headerName: t('email'),
             width: 300,
             editable: true,
             type: 'string',
         },
         {
             field: 'password',
-            headerName: 'Password',
+            headerName: t('password'),
             width: 220,
             editable: true,
             type: 'string',
@@ -195,7 +172,7 @@ const AccountTable = () => {
         {
             field: 'actions',
             type: 'actions',
-            headerName: 'Actions',
+            headerName: t('actions'),
             width: 100,
             cellClassName: 'actions',
             getActions: ({id}) => {
@@ -205,7 +182,7 @@ const AccountTable = () => {
                     return [
                         <GridActionsCellItem
                             icon={<SaveIcon/>}
-                            label="Save"
+                            label={t('save')}
                             sx={{
                                 color: 'primary.main',
                             }}
@@ -213,7 +190,7 @@ const AccountTable = () => {
                         />,
                         <GridActionsCellItem
                             icon={<CancelIcon/>}
-                            label="Cancel"
+                            label={t('cancel')}
                             className="textPrimary"
                             onClick={handleCancelClick(id)}
                             color="inherit"
@@ -224,14 +201,14 @@ const AccountTable = () => {
                 return [
                     <GridActionsCellItem
                         icon={<EditIcon/>}
-                        label="Edit"
+                        label={t('edit')}
                         className="textPrimary"
                         onClick={handleEditClick(id)}
                         color="inherit"
                     />,
                     <GridActionsCellItem
                         icon={<DeleteIcon/>}
-                        label="Delete"
+                        label={t('delete')}
                         onClick={handleDeleteClick(id)}
                         color="inherit"
                     />,
@@ -240,35 +217,92 @@ const AccountTable = () => {
         },
     ];
 
+    const actions = [
+        {icon: <PersonAdd/>, name: t('addAccount'), onClick: () => handleAddUser()},
+    ];
+
+    // State to manage the open/close state of the SpeedDial
+    const [open, setOpen] = useState(false);
+    const handleOpen = () => setOpen(true);
+    const handleClose = () => setOpen(false);
+    const id = useRef(0);
+    const handleAddUser = () => {
+        // @ts-ignore
+        id.current += 1;
+        const idref = id.current;
+        setRows((oldRows) => [
+            ...oldRows,
+            {id: idref, name: '', age: '', role: '', isNew: true},
+        ]);
+        setRowModesModel((oldModel) => ({
+            ...oldModel,
+            [idref]: {mode: GridRowModes.Edit, fieldToFocus: 'UserName'},
+        }));
+    };
     const rowID = 0;
 
     return (
-        <Box bgcolor={'background.paper'} padding={1} borderRadius={3} boxShadow={2} marginBottom={2}
-             sx={{
-                 height: 500,
-                 width: '100%',
-                 '& .actions': {
-                     color: 'text.secondary',
-                 },
-                 '& .textPrimary': {
-                     color: 'text.primary',
-                 },
-             }}
-        >
-            <DataGrid
-                rows={rows}
-                columns={columns}
-                editMode="row"
-                rowModesModel={rowModesModel}
-                onRowModesModelChange={handleRowModesModelChange}
-                onRowEditStop={handleRowEditStop}
-                processRowUpdate={processRowUpdate}
-                onProcessRowUpdateError={console.error}
-                slots={{toolbar: EditToolbar}}
-                slotProps={{
-                    toolbar: {setRows, setRowModesModel, id: rowID},
-                }}
-            />
+        <Box>
+            <Box bgcolor={'background.paper'} padding={1} borderRadius={3} boxShadow={2} marginBottom={2}
+                 sx={{
+                     height: 500,
+                     width: '100%',
+                     '& .actions': {
+                         color: 'text.secondary',
+                     },
+                     '& .textPrimary': {
+                         color: 'text.primary',
+                     },
+                 }}
+            >
+                <DataGrid
+                    rows={rows}
+                    columns={columns}
+                    editMode="row"
+                    rowModesModel={rowModesModel}
+                    onRowModesModelChange={handleRowModesModelChange}
+                    onRowEditStop={handleRowEditStop}
+                    processRowUpdate={processRowUpdate}
+                    onProcessRowUpdateError={console.error}
+                    slotProps={{
+                        toolbar: {setRows, setRowModesModel, id: rowID},
+                    }}
+                />
+            </Box>
+            <Box zIndex={500} position={"fixed"} bottom={"20px"} right={"20px"}
+                 sx={{height: 330, transform: 'translateZ(0px)', flexGrow: 1}}>
+                <Backdrop open={open}/>
+                <SpeedDial
+                    ariaLabel="SpeedDial Menu"
+                    sx={{position: 'fixed', bottom: 16, right: 16}}
+                    icon={<Settings/>}
+                    onClose={handleClose}
+                    onOpen={handleOpen}
+                    open={open}
+                >
+                    {actions.map((action) => (
+                        <SpeedDialAction
+                            key={action.name}
+                            icon={action.icon}
+                            tooltipTitle={action.name}
+                            tooltipOpen
+                            onClick={action.onClick}
+                            FabProps={{sx: {backgroundColor: '#1976d2', color: '#fff'}}} // Custom styles for the Fab
+                            // You can also add custom styles for the tooltip if needed
+                            slotProps={{
+                                staticTooltipLabel: {
+                                    sx: {
+                                        backgroundColor: '#1976d2',
+                                        color: '#fff',
+                                        fontSize: '0.875rem',
+                                        textWrap: "nowrap"
+                                    }, // Custom styles for the tooltip
+                                },
+                            }}
+                        />
+                    ))}
+                </SpeedDial>
+            </Box>
         </Box>
     );
 }

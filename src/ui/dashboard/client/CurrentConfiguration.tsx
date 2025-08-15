@@ -15,8 +15,15 @@ import Button from "@mui/material/Button";
 import {useEffect, useState} from "react";
 import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import FormControl from "@mui/material/FormControl";
+import {slideShowProps} from "./ClientUI.tsx";
+import {TFunction} from "i18next";
 
-const CurrentConfiguration = ({slideShowProps, open, setOpen}) => {
+const CurrentConfiguration = ({slideShowProps, open, setOpen, t}: {
+    slideShowProps?: slideShowProps,
+    open: boolean,
+    setOpen: (boolean) => void,
+    t: TFunction
+}) => {
     const {setNewDisplayConfig} = useWebSocketContext();
     const [mediaType, setMediaType] = useState<string>('');
 
@@ -78,12 +85,13 @@ const CurrentConfiguration = ({slideShowProps, open, setOpen}) => {
             aria-labelledby="configuration-dialog-title"
             aria-describedby="configuration-dialog-description"
         >
-            <DialogTitle id={"configuration-dialog-title"} fontWeight={'bold'} fontSize={'24px'} sx={{paddingBottom:'0px'}}>
-                    Content Configuration
+            <DialogTitle id={"configuration-dialog-title"} fontWeight={'bold'} fontSize={'24px'}
+                         sx={{paddingBottom: '0px'}}>
+                {t('currentConfiguration.title')}
             </DialogTitle>
             <DialogContent>
                 <DialogContentText id="configuration-dialog-description" paddingBottom={2}>
-                    Configure how the Images are displayed.
+                    {t('currentConfiguration.subtitle')}
                 </DialogContentText>
                 <Box
                     sx={{
@@ -94,24 +102,25 @@ const CurrentConfiguration = ({slideShowProps, open, setOpen}) => {
                     }}
                 >
                     <FormControl sx={{width: "50%"}}>
-                        <InputLabel id={"transition-style-select-label"}>Transition Style</InputLabel>
+                        <InputLabel
+                            id={"transition-style-select-label"}>{t('currentConfiguration.transitionStyle')}</InputLabel>
                         <Select
                             labelId={"transition-style-select-label"}
                             id={"transition-style-select"}
                             defaultValue={"fade"}
                             value={transitionStyle}
-                            label="Transition Style"
+                            label={t('currentConfiguration.transitionStyle')}
                             onChange={handleTransitionStyleChange}
                             disabled={mediaType !== 'image'}
                         >
-                            <MenuItem value={"slide"}>slide</MenuItem>
-                            <MenuItem value={"slicer"}>Slicer</MenuItem>
-                            <MenuItem value={"shutters"}>Shutters</MenuItem>
+                            <MenuItem value={"slide"}>{t('currentConfiguration.slide')}</MenuItem>
+                            <MenuItem value={"slicer"}>{t('currentConfiguration.slicer')}</MenuItem>
+                            <MenuItem value={"shutters"}>{t('currentConfiguration.shutters')}</MenuItem>
                             {/*<MenuItem value={"creative"}>Creative</MenuItem>*/}
                         </Select>
                     </FormControl>
                     <Box width={250}>
-                        <InputLabel>Transition Duration</InputLabel>
+                        <InputLabel>{t('currentConfiguration.transitionDuration')}</InputLabel>
                         <Slider
                             aria-labelledby="discrete-slider"
                             valueLabelDisplay="auto"
@@ -135,26 +144,26 @@ const CurrentConfiguration = ({slideShowProps, open, setOpen}) => {
                     }}
                 >
                     <FormControl sx={{width: "50%"}}>
-                        <InputLabel id={"image-fit-select-label"}>Image Fit</InputLabel>
+                        <InputLabel id={"image-fit-select-label"}>{t('currentConfiguration.imageFit')}</InputLabel>
                         <Select
                             labelId={"image-fit-select-label"}
                             id={"image-fit-select"}
                             defaultValue={"cover"}
                             value={imageFit}
-                            label="Image Fit"
+                            label={t('currentConfiguration.imageFit')}
                             onChange={handleImageFitChange}
                             disabled={mediaType !== 'image'}
                         >
-                            <MenuItem value={"cover"}>Cover</MenuItem>
-                            <MenuItem value={"contain"}>Contain</MenuItem>
-                            <MenuItem value={"fill"}>Fill</MenuItem>
-                            <MenuItem value={"none"}>None</MenuItem>
-                            <MenuItem value={"scale-down"}>Scale Down</MenuItem>
+                            <MenuItem value={"cover"}>{t('currentConfiguration.cover')}</MenuItem>
+                            <MenuItem value={"contain"}>{t('currentConfiguration.contain')}</MenuItem>
+                            <MenuItem value={"fill"}>{t('currentConfiguration.fill')}</MenuItem>
+                            <MenuItem value={"none"}>{t('currentConfiguration.none')}</MenuItem>
+                            <MenuItem value={"scale-down"}>{t('currentConfiguration.scaleDown')}</MenuItem>
                         </Select>
                     </FormControl>
                     <Box width={250}>
                         <Typography>
-                            Image Interval
+                            {t('currentConfiguration.imageInterval')}
                         </Typography>
                         <Slider
                             aria-labelledby="discrete-slider"
@@ -178,7 +187,7 @@ const CurrentConfiguration = ({slideShowProps, open, setOpen}) => {
                         disabled={mediaType !== 'image'}
                         onClick={handleSaveConfiguration}
                     >
-                        Save Configuration
+                        {t('currentConfiguration.saveConfiguration')}
                     </Button>
                 </Box>
             </DialogContent>

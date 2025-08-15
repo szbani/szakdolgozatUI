@@ -6,6 +6,7 @@ import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import Link from "@mui/material/Link";
 import {useEffect, useState} from "react";
 import {ScheduleMenu} from "../client/ScheduleMenu.tsx";
+import {useTranslation} from "react-i18next";
 
 const linkStyle = {
     p: 1,
@@ -22,6 +23,8 @@ const linkStyle = {
 const ClientsLayout = () => {
     const [display, setDisplay] = useState<string>("");
     const params = useParams();
+
+    const { t } = useTranslation('clientLayout');
 
     useEffect(() => {
         if (params.clientId) {
@@ -51,7 +54,7 @@ const ClientsLayout = () => {
                         sx={linkStyle}
                     >
                         <Laptop sx={{marginRight: "4px", fontSize: "inherit"}}/>
-                        Displays
+                        {t('display')}
                     </Link>
                     {display !== "" ?
                         <Link

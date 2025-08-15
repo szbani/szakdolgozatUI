@@ -2,9 +2,9 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { HubConnectionBuilder, LogLevel, HubConnection } from "@microsoft/signalr";
-import { SnackbarProps } from "../ui/dashboard/components/Snackbars.tsx";
 import { loadConfig } from "../config.ts";
 import {schedulesData} from "../ui/dashboard/client/ScheduleMenu.tsx";
+import {useSnackbar} from "../ui/dashboard/Snackbar/SnackbarProvider.tsx";
 
 interface AccountInformation {
     id: string;
@@ -28,25 +28,7 @@ export const Websocket = () => {
     const [newConfig, setNewConfig] = useState<boolean>(false);
     const [accountInformation, setAccountInformation] = useState<AccountInformation>(''); // Initialize with null
 
-    const [snackbarOpen, setSnackbarOpen] = useState(false);
-    const [snackbarProps, setSnackbarProps] = useState<SnackbarProps>({
-        setOpen: () => {},
-        open: false,
-        message: '',
-        status: 'info',
-    });
-
-    // Effect for handling snackbar state
-    useEffect(() => {
-        if (!snackbarOpen) {
-            setSnackbarProps((prev) => ({
-                ...prev,
-                open: false,
-                message: '',
-                status: 'info',
-            }));
-        }
-    }, [snackbarOpen]);
+    const {showSnackbar} = useSnackbar();
 
     // Initial check for login status
     useEffect(() => {
@@ -141,46 +123,22 @@ export const Websocket = () => {
             connection.on("ConfigUpdated", () => {
                 console.log('Received ConfigUpdated notification');
                 setNewConfig(true);
-                setSnackbarOpen(true);
-                setSnackbarProps({
-                    setOpen: setSnackbarOpen,
-                    open: true,
-                    message: 'Display configuration updated.',
-                    status: 'info',
-                });
+                showSnackbar('Display configuration updated.', 'info');
             });
 
             connection.on("AdminMessage", (message: string) => {
                 console.log('Received Admin Message:', message);
-                setSnackbarOpen(true);
-                setSnackbarProps({
-                    setOpen: setSnackbarOpen,
-                    open: true,
-                    message: message,
-                    status: 'info',
-                });
+                showSnackbar(message, 'info');
             });
 
             connection.on("SuccessMessage", (message: string) => {
                 console.log('Received Success Message:', message);
-                setSnackbarOpen(true);
-                setSnackbarProps({
-                    setOpen: setSnackbarOpen,
-                    open: true,
-                    message: message,
-                    status: 'success',
-                });
+                showSnackbar(message, 'success');
             })
 
             connection.on("ErrorMessage", (error: string) => {
                 console.error('Received Error Message:', error);
-                setSnackbarOpen(true);
-                setSnackbarProps({
-                    setOpen: setSnackbarOpen,
-                    open: true,
-                    message: `Error: ${error}`,
-                    status: 'error',
-                });
+                showSnackbar(`Error: ${error}`, 'error');
             });
 
             // --- Start the Connection ---
@@ -225,23 +183,11 @@ export const Websocket = () => {
                 console.log(`Invoked hub method '${methodName}' with args:`, args);
             } catch (error) {
                 console.error(`Error invoking hub method '${methodName}':`, error);
-                setSnackbarOpen(true);
-                setSnackbarProps({
-                    setOpen: setSnackbarOpen,
-                    open: true,
-                    message: `Failed to execute: ${methodName}. Error: ${error.message}`,
-                    status: 'error',
-                });
+                showSnackbar(`Failed to execute: ${methodName}. Error: ${error.message}`, 'error');
             }
         } else {
             console.warn(`SignalR Admin connection not active. Cannot invoke '${methodName}'.`);
-            setSnackbarOpen(true);
-            setSnackbarProps({
-                setOpen: setSnackbarOpen,
-                open: true,
-                message: `Connection not active. Please refresh.`,
-                status: 'error',
-            });
+            // showSnackbar(`Connection not active. Please refresh.`, 'error');
         }
     }, []); // No dependencies that change per call to avoid re-creating this callback
 
@@ -299,16 +245,12 @@ export const Websocket = () => {
         schedules,
         setSchedules,
         readyState,
-        setSnackbarProps,
-        snackbarProps,
-        setSnackbarOpen,
         getConnectedUsers,
         getAccountInformation,
         registeredDisplays,
         unRegisteredDisplays,
         uploading,
         setUploading,
-        snackbarProps,
         setNewConfig,
         newConfig,
         getAdminList,

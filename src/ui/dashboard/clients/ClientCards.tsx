@@ -8,13 +8,14 @@ import {Circle} from "@mui/icons-material";
 import {NavLink} from "react-router-dom";
 import {IClient} from "./ClientsUI.tsx";
 import {Client} from "./Client.tsx";
+import {TFunction} from "i18next";
 
 interface EditDialogHandler {
     setEditDialogData: (data: IClient) => void;
     setOpenEditDialog: (open: boolean) => void;
 }
+export const ClientCards = (clients: IClient[], editDialogHandler: EditDialogHandler, t: TFunction) => {
 
-export const ClientCards = (clients: IClient[], editDialogHandler: EditDialogHandler) => {
     const ListClients = clients.map((client, index) =>
             <Grid size={{xs: 6, sm: 4, md: 6, lg: 3.5, xl: 3.25}} key={index}>
                 <Card
@@ -23,10 +24,10 @@ export const ClientCards = (clients: IClient[], editDialogHandler: EditDialogHan
                 >
                     <CardHeader
                         action={
-                            <Client client={client} index={index} EditDialogHandler={editDialogHandler}/>
+                            <Client client={client} index={index} EditDialogHandler={editDialogHandler} t={t}/>
                         }
                         title={client.NickName ?? "Unregistered"}
-                        subheader={`KioskName: ${client.KioskName}`}
+                        subheader={t('kioskName') + client.KioskName}
                         sx={{lineBreak: "anywhere", overflow: 'auto', whiteSpace: 'normal', paddingBottom: 1}}
                     >
                     </CardHeader>
@@ -49,13 +50,13 @@ export const ClientCards = (clients: IClient[], editDialogHandler: EditDialogHan
                                 }}
                             >{!client.Status ?
                                 <>
-                                    <Circle color="success"/>Online<br/>
+                                    <Circle color="success"/>{t('online')}<br/>
                                 </>:
                                 <>
-                                    <Circle color="error"/>Offline<br/>
+                                    <Circle color="error"/>{t('offline')}<br/>
                                 </>
                             }
-                                Click To Manage
+                                {t('clickToManage')}
                             </Typography>
                         </CardContent>
                     </Box>

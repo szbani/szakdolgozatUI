@@ -24,6 +24,7 @@ import {useEffect, useState} from "react";
 import Button from "@mui/material/Button";
 import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import Typography from "@mui/material/Typography";
+import {TFunction} from "i18next";
 
 const SortableItem = (props) => {
     const {
@@ -53,7 +54,7 @@ const SortableItem = (props) => {
     );
 }
 
-const OrderContent = (props: slideShowProps) => {
+const OrderContent = ({props, t}:{props: slideShowProps,t:TFunction}) => {
     const [activeId, setActiveId] = useState(null);
     const [fileOrder, setFileOrder] = useState(props.fileNames);
     const {changeFileOrder} = useWebSocketContext();
@@ -105,8 +106,8 @@ const OrderContent = (props: slideShowProps) => {
     const cardTitle = () => {
         return (
             <Box display={"flex"} flexDirection={"row"} justifyContent={"space-between"}>
-                <Typography fontSize={"1.5rem"}>Change Image Order</Typography>
-                <Button onClick={handleOrderChange}>Save Order</Button>
+                <Typography fontSize={"1.5rem"}>{t('orderModal.changeImageOrder')}</Typography>
+                <Button onClick={handleOrderChange}>{t('orderModal.saveOrder')}</Button>
             </Box>
         )
     }
@@ -144,8 +145,8 @@ const OrderContent = (props: slideShowProps) => {
                 </DndContext>
             </CardContent>
             <CardActions sx={{display: {md: "none"}, height: '10%'}}>
-                <Button sx={{width: {xs: "50%"}}} onClick={() => handleButton(1)}>Move Up</Button>
-                <Button sx={{width: {xs: "50%"}}} onClick={() => handleButton(-1)}>Move Down</Button>
+                <Button sx={{width: {xs: "50%"}}} onClick={() => handleButton(1)}>{t('orderModal.moveUp')}</Button>
+                <Button sx={{width: {xs: "50%"}}} onClick={() => handleButton(-1)}>{t('orderModal.moveDown')}</Button>
             </CardActions>
         </Card>
     );

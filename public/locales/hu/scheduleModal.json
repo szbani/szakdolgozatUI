@@ -1,0 +1,14 @@
+{
+  "newSchedule": "Új ütemezés",
+  "editSchedule": "Ütemezés szerkesztése",
+  "newScheduleSubtitle": "Válassza ki az új ütemezés kezdő és befejező időpontját",
+  "editScheduleSubtitle": "Válassza ki a következő ütemezés kezdő és befejező időpontját: ",
+  "startTime": "Kezdő időpont",
+  "endTime": "Befejező időpont",
+  "cancel": "Mégse",
+  "add": "Ütemezés hozzáadása",
+  "delete": "Ütemezés törlése",
+  "modify": "Ütemezés módosítása",
+  "ok": "Rendben",
+  "selectTime": "Időpont kiválasztása"
+}

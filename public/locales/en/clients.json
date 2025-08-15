@@ -1,0 +1,23 @@
+{
+  "unregisteredDisplays": "Unregistered Displays",
+  "noDisplays": "No displays connected",
+  "registeredDisplays": "Registered Displays",
+  "noRegisteredDisplays": "No registered displays",
+  "kioskName": "Kiosk Name:",
+  "offline": "Offline",
+  "online": "Online",
+  "clickToManage": "Click to manage",
+  "edit": "Edit",
+  "wakeUp": "Wake Up",
+  "unRegister": "Unregister",
+  "register": "Register",
+  "shutDown": "Shut Down",
+  "reboot": "Reboot",
+  "editDisplay": "Edit Display",
+  "name": "Name",
+  "description": "Description",
+  "macAddress": "MAC Address",
+  "editMacAddress": "Edit MAC Address",
+  "cancel": "Cancel",
+  "save": "Save"
+}

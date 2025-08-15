@@ -9,11 +9,13 @@ import {Settings} from '@mui/icons-material';
 import {useEffect} from "react";
 import UploadModal from "./ContentModal.tsx";
 import CurrentConfiguration from "./CurrentConfiguration.tsx";
+import {slideShowProps} from "./ClientUI.tsx";
+import {TFunction} from "i18next";
 
-export default function SpeedDialMenu({slideShowConfig}) {
+export default function SpeedDialMenu({ slideShowConfig, t }: { slideShowConfig?: slideShowProps, t: TFunction }) {
     const actions = [
-        {icon: <ShareIcon/>, name: 'Content Management', onClick: () => setContentManagementOpen(true)},
-        {icon: <PrintIcon/>, name: 'Display Configuration', onClick: () => setContentConfigurationOpen(true)},
+        {icon: <ShareIcon/>, name: t('speedDialMenu.contentManagement'), onClick: () => setContentManagementOpen(true)},
+        {icon: <PrintIcon/>, name: t('speedDialMenu.displayConfiguration'), onClick: () => setContentConfigurationOpen(true)},
     ];
 
     const [contentManagementOpen, setContentManagementOpen] = React.useState(false);
@@ -27,6 +29,7 @@ export default function SpeedDialMenu({slideShowConfig}) {
     const handleOpen = () => setOpen(true);
     const handleClose = () => setOpen(false);
 
+    // @ts-ignore
     return (
         <Box>
             <Box zIndex={500} position={"fixed"} bottom={"20px"} right={"20px"}
@@ -63,8 +66,8 @@ export default function SpeedDialMenu({slideShowConfig}) {
                     ))}
                 </SpeedDial>
             </Box>
-            <UploadModal open={contentManagementOpen} setOpen={setContentManagementOpen} slideShowProps={slideShowConfig} ></UploadModal>
-            <CurrentConfiguration slideShowProps={slideShowConfig} open={contentConfigurationOpen} setOpen={setContentConfigurationOpen}></CurrentConfiguration>
+            <UploadModal open={contentManagementOpen} setOpen={setContentManagementOpen} slideShowProps={slideShowConfig} t={t}></UploadModal>
+            <CurrentConfiguration slideShowProps={slideShowConfig} open={contentConfigurationOpen} setOpen={setContentConfigurationOpen} t={t}></CurrentConfiguration>
         </Box>
     );
 }

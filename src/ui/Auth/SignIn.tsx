@@ -12,44 +12,50 @@ import {useNavigate} from "react-router-dom";
 import {loadConfig} from "../../config.ts";
 import {useEffect} from "react";
 import ColorSchemeToggle from "../dashboard/components/ColorSchemeToggle.tsx";
+import {useSnackbar} from "../dashboard/Snackbar/SnackbarProvider.tsx";
+import {useTranslation} from "react-i18next";
 
 
 interface FormElements extends HTMLFormControlsCollection {
     username: HTMLInputElement;
     password: HTMLInputElement;
 }
+
 interface SignInFormElement extends HTMLFormElement {
     readonly elements: FormElements;
 }
 
 export default function SignInUI() {
     const navigate = useNavigate();
+    const {showSnackbar} = useSnackbar();
     const [loginUrl, setLoginUrl] = React.useState<string | undefined>(undefined);
 
-        useEffect(() => {
-            const setWebsocketURL = async () => {
+    const {t} = useTranslation('auth');
+
+    useEffect(() => {
+        const setWebsocketURL = async () => {
+            try {
+                const config = await loadConfig();
                 try {
-                    const config = await loadConfig();
-                    try {
-                        if (config !== null) {
-                            console.log('Loading Ws Config');
-                            setLoginUrl(`${config.webAppUri}/api/auth/login`);
-                        }
-                    } catch (error) {
-                        console.error('Error Loading config:1:', error);
+                    if (config !== null) {
+                        console.log('Loading Ws Config');
+                        setLoginUrl(`${config.webAppUri}/api/auth/login`);
                     }
                 } catch (error) {
-                    console.error('Error loading config:2:', error);
+                    console.error('Error Loading config:1:', error);
                 }
+            } catch (error) {
+                console.error('Error loading config:2:', error);
             }
-            setWebsocketURL();
-        }, []);
+        }
+        setWebsocketURL();
+    }, []);
 
 
-    const SignIn =  async (username:string, password:string) => {
+    const SignIn = async (username: string, password: string) => {
         console.log('Logging in');
         // @ts-ignore
-        const result = await fetch(loginUrl,{
+        const result = await fetch(loginUrl, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             credentials: 'include',
@@ -59,8 +65,10 @@ export default function SignInUI() {
         if (result.ok) {
             console.log('Logged in');
             sessionStorage.setItem('loggedIn', String(result.ok));
-            navigate('/displays', { replace: true });
+            showSnackbar('Logged in successfully', 'success');
+            navigate('/displays', {replace: true});
         } else {
+            showSnackbar('Failed to login', 'error');
             console.log('Failed to login');
         }
 
@@ -77,7 +85,7 @@ export default function SignInUI() {
             />
             <Box
                 sx={(theme) => ({
-                    width: { xs: '100%', md: '50vw' },
+                    width: {xs: '100%', md: '50vw'},
                     transition: 'width var(--Transition-duration)',
                     transitionDelay: 'calc(var(--Transition-duration) + 0.1s)',
                     position: 'relative',
@@ -85,7 +93,7 @@ export default function SignInUI() {
                     display: 'flex',
                     justifyContent: 'flex-end',
                     backdropFilter: 'blur(12px)',
-                    backgroundColor: theme.palette.mode == 'light' ? 'rgba(255 255 255 / 0.2)':
+                    backgroundColor: theme.palette.mode == 'light' ? 'rgba(255 255 255 / 0.2)' :
                         'rgba(19 19 24 / 0.4)',
                 })}
             >
@@ -100,12 +108,12 @@ export default function SignInUI() {
                 >
                     <Box
                         component="header"
-                        sx={{ py: 3, display: 'flex', justifyContent: 'space-between' }}
+                        sx={{py: 3, display: 'flex', justifyContent: 'space-between'}}
                     >
-                        <Box sx={{ gap: 2, display: 'flex', alignItems: 'center' }}>
+                        <Box sx={{gap: 2, display: 'flex', alignItems: 'center'}}>
                             <Typography>Display Manager</Typography>
                         </Box>
-                        <ColorSchemeToggle />
+                        <ColorSchemeToggle/>
                     </Box>
                     <Box
                         component="main"
@@ -130,18 +138,18 @@ export default function SignInUI() {
                             },
                         }}
                     >
-                        <Stack sx={{ gap: 4, mb: 2 }}>
-                            <Stack sx={{ gap: 1 }}>
+                        <Stack sx={{gap: 4, mb: 2}}>
+                            <Stack sx={{gap: 1}}>
                                 <Typography component="h1">
-                                    Sign in
+                                    {t('loginTitle')}
                                 </Typography>
                                 <Typography>
-                                    Having trouble signing in? Contact an administrator.
+                                    {t('loginSubtitle')}
                                 </Typography>
                             </Stack>
                         </Stack>
-                        <Divider />
-                        <Stack sx={{ gap: 4, mt: 2 }}>
+                        <Divider/>
+                        <Stack sx={{gap: 4, mt: 2}}>
                             <form
                                 onSubmit={(event: React.FormEvent<SignInFormElement>) => {
                                     event.preventDefault();
@@ -150,20 +158,21 @@ export default function SignInUI() {
                                         username: formElements.username.value,
                                         password: formElements.password.value,
                                     };
-                                    SignIn(data.username, data.password).then(() => {});
+                                    SignIn(data.username, data.password).then(() => {
+                                    });
                                 }}
                             >
                                 <FormControl required>
-                                    <FormLabel>Username</FormLabel>
-                                    <Input type="text" name="username" />
+                                    <FormLabel>{t("usernameLabel")}</FormLabel>
+                                    <Input type="text" name="username"/>
                                 </FormControl>
                                 <FormControl required>
-                                    <FormLabel>Password</FormLabel>
-                                    <Input type="password" name="password" />
+                                    <FormLabel>{t("passwordLabel")}</FormLabel>
+                                    <Input type="password" name="password"/>
                                 </FormControl>
-                                <Stack sx={{ gap: 4, mt: 2 }}>
+                                <Stack sx={{gap: 4, mt: 2}}>
                                     <Button type="submit" fullWidth>
-                                        Sign in
+                                        {t('loginButton')}
                                     </Button>
                                 </Stack>
                             </form>
@@ -183,7 +192,7 @@ export default function SignInUI() {
                     right: 0,
                     top: 0,
                     bottom: 0,
-                    left: { xs: 0, md: '50vw' },
+                    left: {xs: 0, md: '50vw'},
                     transition:
                         'background-image var(--Transition-duration), left var(--Transition-duration) !important',
                     transitionDelay: 'calc(var(--Transition-duration) + 0.1s)',
@@ -192,8 +201,8 @@ export default function SignInUI() {
                     backgroundPosition: 'center',
                     backgroundRepeat: 'no-repeat',
                     backgroundImage: theme.palette.mode === "light" ?
-                        'url(https://images.unsplash.com/photo-1527181152855-fc03fc7949c8?auto=format&w=1000&dpr=2)':
-                            'url(https://images.unsplash.com/photo-1572072393749-3ca9c8ea0831?auto=format&w=1000&dpr=2)',
+                        'url(https://images.unsplash.com/photo-1527181152855-fc03fc7949c8?auto=format&w=1000&dpr=2)' :
+                        'url(https://images.unsplash.com/photo-1572072393749-3ca9c8ea0831?auto=format&w=1000&dpr=2)',
 
                 })}
             />

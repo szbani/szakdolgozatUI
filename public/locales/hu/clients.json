@@ -1,0 +1,23 @@
+{
+  "unregisteredDisplays": "Regisztrálatlan kijelzők",
+  "noDisplays": "Nincs csatlakoztatott kijelző",
+  "registeredDisplays": "Regisztrált kijelzők",
+  "noRegisteredDisplays": "Nincs regisztrált kijelző",
+  "kioskName": "Kiosk név:",
+  "offline": "Offline",
+  "online": "Online",
+  "clickToManage": "Kattints a kezeléshez",
+  "edit": "Szerkesztés",
+  "wakeUp": "Ébresztés",
+  "unRegister": "Törlés a regisztráltakból",
+  "register": "Regisztrálás",
+  "shutDown": "Leállítás",
+  "reboot": "Újraindítás",
+  "editDisplay": "Kijelző szerkesztése",
+  "name": "Név",
+  "description": "Leírás",
+  "macAddress": "MAC cím",
+  "editMacAddress": "MAC cím szerkesztése",
+  "cancel": "Mégse",
+  "save": "Mentés"
+}

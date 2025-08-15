@@ -37,7 +37,7 @@ const ErrorMenuItemStyle = {
 }
 
 // @ts-ignore
-export const Client = ({client, index, EditDialogHandler}) => {
+export const Client = ({client, index, EditDialogHandler,t}) => {
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const open = Boolean(anchorEl);
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -83,14 +83,14 @@ export const Client = ({client, index, EditDialogHandler}) => {
                             sx={{gap: 1}}
                         >
                             <Edit/>
-                            <Typography>Edit</Typography>
+                            <Typography>{t('edit')}</Typography>
                         </MenuItem>
                         <MenuItem
                             onClick={() => wakeOnLanDisplay(client.Id)}
                             sx={{gap: 1}}
                         >
                             <PowerSettingsNew/>
-                            <Typography>Wake Up</Typography>
+                            <Typography>{t('wakeUp')}</Typography>
                         </MenuItem>
                         <Divider sx={{marginBottom: "0px!important"}}/>
                         <MenuItem
@@ -98,7 +98,7 @@ export const Client = ({client, index, EditDialogHandler}) => {
                             sx={ErrorMenuItemStyle}
                         >
                             <DeleteForever/>
-                            <Typography>UnRegister</Typography>
+                            <Typography>{t('unRegister')}</Typography>
                         </MenuItem>
                     </Menu> :
                     client.NickName ?
@@ -116,7 +116,7 @@ export const Client = ({client, index, EditDialogHandler}) => {
                                 sx={{gap: 1}}
                             >
                                 <Edit/>
-                                <Typography>Edit</Typography>
+                                <Typography>{t('edit')}</Typography>
                             </MenuItem>
                             <MenuItem
                                 sx={{paddingBottom: "12px", marginTop: "0px", gap: 1}}
@@ -124,14 +124,14 @@ export const Client = ({client, index, EditDialogHandler}) => {
                                 onClick={() => restartDisplay(client.Id)}
                             >
                                 <RestartAlt/>
-                                <Typography>Reboot</Typography>
+                                <Typography>{t('reboot')}</Typography>
                             </MenuItem>
                             <MenuItem
                                 sx={ErrorMenuItemStyle}
                                 onClick={() => shutdownDisplay(client.Id)}
                             >
                                 <PowerOff/>
-                                <Typography>ShutDown</Typography>
+                                <Typography>{t('shutDown')}</Typography>
                             </MenuItem>
                         </Menu> :
                         <Menu
@@ -147,7 +147,7 @@ export const Client = ({client, index, EditDialogHandler}) => {
                                 sx={{paddingY: "9px", gap: 1}}
                             >
                                 <AddToQueue/>
-                                <Typography>Register</Typography>
+                                <Typography>{t('register')}</Typography>
                             </MenuItem>
                         </Menu>
 

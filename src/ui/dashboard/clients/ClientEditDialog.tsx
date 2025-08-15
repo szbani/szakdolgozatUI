@@ -15,11 +15,13 @@ import {ChangeEvent, forwardRef, ReactElement, useEffect, useState} from "react"
 import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import Typography from "@mui/material/Typography";
 import {IClient} from "./ClientsUI.tsx";
+import {TFunction} from "i18next";
 
 export interface ClientEditDialogProps {
     open: boolean;
     setOpen: (open: boolean) => void;
     client: IClient;
+    t:TFunction;
 }
 
 const Transition = forwardRef(function Transition(
@@ -39,6 +41,7 @@ export const ClientEditDialog = (props: ClientEditDialogProps) => {
     const [descriptionToSend, setDescriptionToSend] = useState<string>(props.client.Description || '');
     const [macAddressToSend, setMacAddressToSend] = useState<string>('');
     const [editMacAddress, setEditMacAddress] = useState<boolean>(false);
+    const t = props.t;
 
     useEffect(() => {
         setNameToSend(props.client.NickName || '');
@@ -102,7 +105,7 @@ export const ClientEditDialog = (props: ClientEditDialogProps) => {
                 keepMounted
             >
                 <DialogTitle>
-                    Edit Display<br/>
+                    {t('editDisplay')}<br/>
                     <Typography
                         color="text.secondary">
                         {props.client.NickName}
@@ -119,8 +122,8 @@ export const ClientEditDialog = (props: ClientEditDialogProps) => {
                         <Box marginBottom={2}>
                             <TextField
                                 error={nameToSend.length > 32 || nameToSend.length === 0}
-                                placeholder="Name"
-                                label={"Name"}
+                                placeholder={t('name')}
+                                label={t('name')}
                                 value={nameToSend}
                                 helperText={nameToSend.length + "/32"}
                                 onChange={handleNameChange}
@@ -129,15 +132,15 @@ export const ClientEditDialog = (props: ClientEditDialogProps) => {
                         <Box marginBottom={2}>
                             <TextField
                                 error={descriptionToSend.length > 128}
-                                placeholder="Description"
-                                label={"Description"}
+                                placeholder={t('description')}
+                                label={t('description')}
                                 value={descriptionToSend}
                                 helperText={descriptionToSend.length + "/128"}
                                 onChange={handleDescriptionChange}
                             />
                         </Box>
                     </Box>
-                    <Typography variant={"subtitle1"}>Mac Address</Typography>
+                    <Typography variant={"subtitle1"}>{t('macAddress')}</Typography>
                     <Box
                         sx={{
                             paddingTop: "8px!important",
@@ -148,14 +151,14 @@ export const ClientEditDialog = (props: ClientEditDialogProps) => {
                         <Box>
                             <FormControlLabel
                                 control={<Checkbox checked={editMacAddress} onChange={handleEditMacAddressChange}/>}
-                                label={"Edit MAC Address"}
+                                label={t('editMacAddress')}
                             />
                         </Box>
                         <Box marginBottom={2}>
                             <TextField
                                 error={macAddressCheck(macAddressToSend) && editMacAddress}
                                 placeholder="00:00:00:00:00:00"
-                                label={"MAC Address"}
+                                label={t('macAddress')}
                                 value={macAddressToSend || ""}
                                 onChange={handleMacAddressChange}
                                 helperText={"Format: 00:00:00:00:00:00"}
@@ -168,13 +171,13 @@ export const ClientEditDialog = (props: ClientEditDialogProps) => {
                     <Button
                         onClick={handleClose}
                     >
-                        Cancel
+                        {t('cancel')}
                     </Button>
                     <Button
                         onClick={handleSave}
                         disabled={errorCheck()}
                     >
-                        Save
+                        {t('save')}
                     </Button>
                 </DialogActions>
             </Dialog>

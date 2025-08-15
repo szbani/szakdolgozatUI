@@ -24,6 +24,7 @@ import {NavLink} from "react-router-dom";
 
 import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import Avatar from "@mui/material/Avatar";
+import {useTranslation} from "react-i18next";
 
 const drawerWidth = 240;
 
@@ -32,6 +33,9 @@ export default function ResponsiveDrawer() {
     const [isClosing, setIsClosing] = useState(false);
     //@ts-ignore
     const {logout, accountInformation} = useWebSocketContext();
+
+    const { t } = useTranslation('dashboard');
+
 
     const Logout = () => {
         logout();
@@ -99,7 +103,7 @@ export default function ResponsiveDrawer() {
                                         selected={currentTab == "displays" ? true : false}
                                         onClick={() => setCurrentTab('displays')}>
                             <ComputerRounded/>
-                            <Typography>Displays</Typography>
+                            <Typography>{t("displays")}</Typography>
                         </ListItemButton>
                     </ListItem>
                     <ListItem sx={{paddingX: 0}}>
@@ -107,7 +111,7 @@ export default function ResponsiveDrawer() {
                                         selected={currentTab == "accounts" ? true : false}
                                         onClick={() => setCurrentTab('accounts')}>
                             <Person/>
-                            <Typography>Accounts</Typography>
+                            <Typography>{t("accounts")}</Typography>
                         </ListItemButton>
                     </ListItem>
                 </List>

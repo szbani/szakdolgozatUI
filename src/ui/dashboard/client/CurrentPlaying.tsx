@@ -6,9 +6,10 @@ import {Key, useEffect, useRef} from "react";
 import Card from "@mui/material/Card";
 import {slideShowProps} from "./ClientUI.tsx";
 import ShowCaseSwiper from "../../showcase/ShowCaseSwiper.tsx";
+import {TFunction} from "i18next";
 
 
-const CurrentPlaying = (slideShowConfig?: slideShowProps) => {
+const CurrentPlaying = ({ slideShowConfig, t }: { slideShowConfig?: slideShowProps, t: TFunction }) => {
 
     const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -25,7 +26,7 @@ const CurrentPlaying = (slideShowConfig?: slideShowProps) => {
             title={<Typography
                 fontSize={20}
             fontWeight={600}>
-                Preview of {slideShowConfig?.kioskName}
+                {t('currentPlaying.preview') + slideShowConfig?.kioskName}
             </Typography>}
             sx={{padding: 2, paddingBottom: 0, flex:'0 0 auto', position: 'relative'}}
         />
@@ -34,7 +35,7 @@ const CurrentPlaying = (slideShowConfig?: slideShowProps) => {
         >
             {
                 slideShowConfig?.fileNames && slideShowConfig?.fileNames.length == 0 ?
-                    <p>No content currently shown.</p> :
+                    <p>{t('currentPlaying.noCurrentPlaying')}</p> :
                     slideShowConfig.mediaType == 'image' ?
                         <ShowCaseSwiper {...slideShowConfig} fileNames={slideShowConfig?.fileNames}/>
                         : slideShowConfig.mediaType == 'video' ? slideShowConfig?.fileNames.map((fileName: string, index: Key) => {
@@ -46,7 +47,7 @@ const CurrentPlaying = (slideShowConfig?: slideShowProps) => {
                                         type="video/mp4"/>
                                 </video>
                             )
-                        }) : <p>Unknown media type</p>
+                        }) : <p>{t('currentPlaying.unknownType')}</p>
             }
         </CardContent>
     </Card>

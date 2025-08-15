@@ -10,26 +10,29 @@ import {ThemeProvider} from "@mui/material";
 import MainTheme from "./Themes/MainTheme.ts";
 import CssBaseline from "@mui/material/CssBaseline";
 import AccountTable from "./ui/dashboard/Accounts/AccountTable.tsx";
+import {SnackbarProvider} from "./ui/dashboard/Snackbar/SnackbarProvider.tsx";
 
 const App = () => {
 
     return (
         <ThemeProvider theme={MainTheme}>
             <CssBaseline></CssBaseline>
-            <Router>
-                <Routes>
-                    <Route path="signin" element={<SignInUI/>}></Route>
-                    <Route path="/" element={<WebSocketProvider><Dashboard/></WebSocketProvider>}>
-                        <Route path="*"></Route>
-                        <Route path="displays" element={<ClientsLayout/>}>
-                            <Route index element={<ClientsUI/>}/>
-                            <Route path={"client/:clientId"} element={<ClientUI/>}/>
+            <SnackbarProvider>
+                <Router>
+                    <Routes>
+                        <Route path="signin" element={<SignInUI/>}></Route>
+                        <Route path="/" element={<WebSocketProvider><Dashboard/></WebSocketProvider>}>
+                            <Route path="*"></Route>
+                            <Route path="displays" element={<ClientsLayout/>}>
+                                <Route index element={<ClientsUI/>}/>
+                                <Route path={"client/:clientId"} element={<ClientUI/>}/>
+                            </Route>
+                            <Route path={"accounts"} element={<AccountTable/>}/>
                         </Route>
-                        <Route path={"accounts"} element={<AccountTable/>}/>
-                    </Route>
-                    <Route path="showcase" element={<ShowCase/>}></Route>
-                </Routes>
-            </Router>
+                        <Route path="showcase" element={<ShowCase/>}></Route>
+                    </Routes>
+                </Router>
+            </SnackbarProvider>
         </ThemeProvider>
     )
 }

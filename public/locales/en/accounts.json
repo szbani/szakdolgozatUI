@@ -1,0 +1,12 @@
+{
+  "id": "ID",
+  "username": "Username",
+  "email": "Email",
+  "password": "Password",
+  "actions": "Actions",
+  "edit": "Edit",
+  "delete": "Delete",
+  "save": "Save",
+  "cancel": "Cancel",
+  "addAccount": "Add Account"
+}

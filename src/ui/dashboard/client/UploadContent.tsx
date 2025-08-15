@@ -8,6 +8,7 @@ import Box from "@mui/material/Box";
 import {green, grey, red} from "@mui/material/colors";
 import {Grid, useTheme} from "@mui/material";
 import {loadConfig} from "../../../config.ts";
+import {useSnackbar} from "../Snackbar/SnackbarProvider.tsx";
 
 const thumbsContainer = {
     display: 'flex',
@@ -84,8 +85,8 @@ export const UploadContent = (props) => {
     const [uploading, setUploading] = useState<boolean>(false);
     const [files, setFiles] = useState([]); // Files selected by dropzone
 
-    // Get snackbar management from context, as admin messages (including errors/success) come via SignalR
-    const {setNewConfig, snackbarProps, setSnackbarProps, fileNames} = useWebSocketContext();
+    const {showSnackbar} = useSnackbar();
+    const {setNewConfig, fileNames} = useWebSocketContext();
 
     // --- Dropzone Configuration ---
     const dropzoneOptions = props.acceptedFileType === "video"
@@ -134,12 +135,7 @@ export const UploadContent = (props) => {
 
     const handleUpload = async () => {
         if (files.length === 0) {
-            setSnackbarProps({
-                setOpen: setSnackbarProps.setOpen,
-                open: true,
-                message: "No files selected for upload.",
-                status: 'warning',
-            });
+            showSnackbar(props.t('uploadModal.feedback.noFilesSelected'), "warning");
             return;
         }
 
@@ -179,12 +175,7 @@ export const UploadContent = (props) => {
             const result = await response.json();
             console.log('All files uploaded successfully:', result);
 
-            setSnackbarProps({
-                setOpen: snackbarProps.setOpen,
-                open: true,
-                message: `Media upload completed for ${clientId}. Configuration update initiated.`,
-                status: 'success',
-            });
+            showSnackbar(props.t('uploadModal.feedback.filesUploaded'), "success");
 
             // Clear files from preview after successful initiation
             setFiles([]);
@@ -193,48 +184,11 @@ export const UploadContent = (props) => {
 
         } catch (error: any) {
             console.error('Error during media upload:', error);
-            setSnackbarProps({
-                setOpen: setSnackbarProps.setOpen,
-                open: true,
-                message: `Upload error: ${error.message || 'Unknown error during upload'}`,
-                status: 'error',
-            });
+            showSnackbar( props.t('uploadModal.feedback.fileUploadError') + error.message, "error");
         } finally {
             setUploading(false); // End global uploading indicator
         }
     }
-
-    // --- Dropzone Error Handling ---
-    const errors = fileRejections.map(({file, errors}) => {
-        const message = errors.map(e => e.message).join(', ');
-        return {file, message};
-    });
-
-    useEffect(() => {
-        if (errors.length === 0) {
-            // Clear previous error snackbar if errors are resolved
-            if (snackbarProps.status === 'error') {
-                setSnackbarProps((prev) => ({...prev, open: false, message: '', status: 'info'}));
-            }
-        } else if (errors.length > 0) {
-            let errorMessage = "";
-            if (props.acceptedFileType === "video" && files.length > 1) { // Check files.length as dropzone.maxFiles might already prevent this
-                errorMessage = "Please upload only 1 video file.";
-            } else if (props.acceptedFileType === "image" && files.length > 15) {
-                errorMessage = "Please upload only up to 15 image files.";
-            } else {
-                errorMessage = errors[0].message; // Display the first error message
-            }
-
-            setSnackbarProps({
-                setOpen: setSnackbarProps.setOpen,
-                open: true,
-                message: errorMessage,
-                status: 'error',
-            });
-        }
-    }, [errors.length, files.length, props.acceptedFileType, setSnackbarProps, snackbarProps.status]);
-
 
     // --- File Previews ---
     const thumbs = files.map(file => (
@@ -300,8 +254,8 @@ export const UploadContent = (props) => {
                                 <input {...getInputProps()} />
                                 {
                                     props.acceptedFileType === "video" ?
-                                        <p>Drag 'n' drop a video file here, or click to select a file</p> :
-                                        <p>Drag 'n' drop some Images here, or click to select files (15 max)</p>
+                                        <p>{props.t('uploadModal.dragAndDropVideo')}</p> :
+                                        <p>{props.t('uploadModal.dragAndDropImages')}</p>
                                 }
                             </Box>
 
@@ -311,7 +265,7 @@ export const UploadContent = (props) => {
                                     onClick={handleUpload}
                                     sx={{marginTop: 1}}
                                 >
-                                    {uploading ? "Uploading..." : `Upload ${props.acceptedFileType === "video" ? "Video" : "Images"}`}
+                                    {uploading ? props.t('uploadModal.uploading') : props.t('uploadModal.uploadFiles')}
                                 </Button>
                             )}
                         </Box>

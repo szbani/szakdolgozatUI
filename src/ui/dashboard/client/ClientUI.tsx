@@ -6,6 +6,7 @@ import {useEffect, useState} from "react";
 import CurrentPlaying from "./CurrentPlaying.tsx";
 import {schedulesData} from "./ScheduleMenu.tsx";
 import SpeedDialMenu from "./SpeedDialMenu.tsx";
+import {useTranslation} from "react-i18next";
 
 type ObjectFit = "contain" | "cover" | "fill" | "none" | "scale-down";
 
@@ -23,6 +24,7 @@ export interface slideShowProps {
 const ClientUI = () => {
 
     const [firstLoad, setFirstLoad] = useState<boolean>(true);
+    const { t } = useTranslation('client');
 
     // @ts-ignore
     const {schedule, setSchedules, fileNames, setNewConfig, newConfig} = useWebSocketContext();
@@ -148,8 +150,8 @@ const ClientUI = () => {
 
     return (
         <Box height={'inherit'}>
-            <CurrentPlaying {...slideShowConfig}></CurrentPlaying>
-            <SpeedDialMenu slideShowConfig={slideShowConfig}></SpeedDialMenu>
+            <CurrentPlaying slideShowConfig={slideShowConfig}  t={t}></CurrentPlaying>
+            <SpeedDialMenu slideShowConfig={slideShowConfig} t={t}></SpeedDialMenu>
         </Box>
     )
 }

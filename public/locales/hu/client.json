@@ -1,0 +1,57 @@
+{
+  "currentPlaying": {
+    "preview": "Előnézet: ",
+    "noCurrentPlaying": "Nincs jelenleg lejátszásra váró tartalom.",
+    "unknownType": "Ismeretlen fájl típus"
+  },
+  "speedDialMenu": {
+    "contentManagement": "Tartalomkezelés",
+    "displayConfiguration": "Megjelenítés konfiguráció"
+  },
+  "contentModal": {
+    "selectFilesToDelete": "Válassza ki a törlendő fájlokat",
+    "selectFilesToUpload": "Válassza ki a feltöltendő fájlokat",
+    "selectFileOrder": "Válassza ki a fájlok sorrendjét",
+    "images": "Képek",
+    "video": "Videó"
+  },
+  "deleteModal": {
+    "filesToRemain": "Megmaradó Fájlok",
+    "filesToDelete": "Törlendő Fájlok",
+    "deleteFiles": "Fájlok törlése"
+  },
+  "orderModal": {
+    "changeImageOrder": "Változtassa meg a képek sorrendjét",
+    "saveOrder": "Sorrend mentése",
+    "MoveUp": "Előre mozgatás",
+    "MoveDown": "Hátra mozgatás"
+  },
+  "uploadModal": {
+    "dragAndDropVideo": "Húzza ide a videofájlokat, vagy kattintson a fájlok kiválasztásához",
+    "dragAndDropImages": "Húzza ide a képfájlokat, vagy kattintson a fájlok kiválasztásához",
+    "uploading": "Feltöltés...",
+    "uploadFiles": "Fájlok feltöltése",
+    "feedback": {
+      "noFilesSelected": "Nincs kiválasztott fájl.",
+      "filesUploaded": "Fájlok feltöltve: ",
+        "fileUploadError": "Hiba történt a fájl feltöltésekor: "
+    }
+  },
+  "currentConfiguration": {
+    "title": "Jelenlegi konfiguráció",
+    "subtitle": "A jelenlegi konfiguráció megjelenítése",
+    "transitionStyle": "Átmenet stílusa",
+    "slide": "Diavetítés",
+    "slicer": "Szeletelő",
+    "shutters": "Redőny",
+    "transitionDuration": "Átmenet időtartama",
+    "imageFit": "Kép illesztése",
+    "cover": "Takarás",
+    "contain": "Tartalmazás",
+    "fill": "Kitöltés",
+    "none": "Nincs",
+    "scaleDown": "Lefelé skálázás",
+    "imageInterval": "Kép intervallum",
+    "saveConfiguration": "Konfiguráció mentése"
+  }
+}

@@ -19,6 +19,8 @@ import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import {LocalizationProvider, MobileTimePicker} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import 'dayjs/locale/hu.js';
+import {useTranslation} from "react-i18next";
+import {huHU, enUS} from "@mui/x-date-pickers/locales";
 
 
 export interface schedulesData {
@@ -31,7 +33,7 @@ export const ScheduleMenu = ({kioskName}) => {
     const {schedule, setSchedule, schedules, setSchedules} = useWebSocketContext();
     const [addModalOpen, setAddModalOpen] = useState<boolean>(false);
     const [modifyModalOpen, setModifyModalOpen] = useState<boolean>(false);
-
+    const {t} = useTranslation('clientLayout');
 
     useEffect(() => {
         setSchedule('default');
@@ -58,7 +60,7 @@ export const ScheduleMenu = ({kioskName}) => {
                 borderBottomLeftRadius: "16px",
             }}>
                 <FormControl sx={{display: "flex", flexDirection: "row", alignItems: "center"}}>
-                    <InputLabel id="ChangeLabel">Currently Managed Timeline</InputLabel>
+                    <InputLabel id="ChangeLabel">{t('currentTimeLine')}</InputLabel>
                     <Select
                         labelId="ChangeLabel"
                         id="ChangeSelect"
@@ -127,6 +129,13 @@ const ScheduleAddModal = ({open, setOpen, kioskName}) => {
         setStart("");
         setEnd("");
     }
+    const {t, i18n} = useTranslation('scheduleModal');
+
+    let localeText;
+    i18n.language === "hu" ?
+        localeText = huHU.components.MuiLocalizationProvider.defaultProps.localeText :
+        localeText = enUS.components.MuiLocalizationProvider.defaultProps.localeText;
+
 
     const handleCloseDialog = () => {
         handleClear();
@@ -160,13 +169,13 @@ const ScheduleAddModal = ({open, setOpen, kioskName}) => {
             aria-describedby="add-schedule-dialog-description"
         >
             <DialogTitle id="add-schedule-dialog-title">
-                {"New ScheduleModal"}
+                {t('newSchedule')}
             </DialogTitle>
             <DialogContent sx={{display: "flex", flexDirection: {xs: "column", sm: "row"}}}>
                 <DialogContentText pb={2} pr={1} id="add-schedule-dialog-description">
-                    Select Start and End time for the new schedule
+                    {t("newScheduleSubtitle")}
                 </DialogContentText>
-                <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"hu"}>
+                <LocalizationProvider dateAdapter={AdapterDayjs} localeText={localeText} adapterLocale={"hu"}>
                     <MobileTimePicker
                         sx={{
                             width: {xs: "70%", sm: "30%"},
@@ -174,7 +183,7 @@ const ScheduleAddModal = ({open, setOpen, kioskName}) => {
                             mb: {xs: 2, sm: "auto"},
                             mr: {xs: "auto", sm: 2}
                         }}
-                        label={"Start Time"}
+                        label={t('startTime')}
                         slotProps={{
                             toolbar: {
                                 sx: {
@@ -190,7 +199,7 @@ const ScheduleAddModal = ({open, setOpen, kioskName}) => {
                 <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"hu"}>
                     <MobileTimePicker
                         sx={{width: {xs: "70%", sm: "30%"}, m: "auto"}}
-                        label={"End Time"}
+                        label={t('endTime')}
                         slotProps={{
                             toolbar: {
                                 sx: {
@@ -205,9 +214,8 @@ const ScheduleAddModal = ({open, setOpen, kioskName}) => {
                 </LocalizationProvider>
             </DialogContent>
             <DialogActions>
-                <Button sx={{width: {xs: "50%!important"}}} onClick={handleCloseDialog}>Cancel</Button>
-                <Button sx={{width: {xs: "50%!important"}}} onClick={handleUpload} autoFocus>Add
-                    Schedule</Button>
+                <Button sx={{width: {xs: "50%!important"}}} onClick={handleCloseDialog}>{t('cancel')}</Button>
+                <Button sx={{width: {xs: "50%!important"}}} onClick={handleUpload} autoFocus>{t('add')}</Button>
             </DialogActions>
         </Dialog>
     )
@@ -222,6 +230,11 @@ const ScheduleModifyModal = ({open, setOpen, kioskName}) => {
         setStart(schedules.some(schedule => schedule.start === start));
         setEnd(schedules.some(schedule => schedule.end === end));
     }, [open]);
+    const {t, i18n} = useTranslation('scheduleModal');
+    let localeText;
+    i18n.language === "hu" ?
+        localeText = huHU.components.MuiLocalizationProvider.defaultProps.localeText :
+        localeText = enUS.components.MuiLocalizationProvider.defaultProps.localeText;
 
     const [start, setStart] = useState<string>("");
     const [end, setEnd] = useState<string>("");
@@ -270,14 +283,14 @@ const ScheduleModifyModal = ({open, setOpen, kioskName}) => {
             aria-describedby="alert-dialog-description"
         >
             <DialogTitle id="alert-dialog-title">
-                {"Edit Schedule: " + schedules.find(s => s.start === schedule)?.start + " - " + schedules.find(s => s.start === schedule)?.end}
+                {t("editSchedule") + ": " + schedules.find(s => s.start === schedule)?.start + " - " + schedules.find(s => s.start === schedule)?.end}
             </DialogTitle>
             <DialogContent sx={{display: "flex", flexDirection: {xs: "column", sm: "row"}}}>
                 <DialogContentText pb={2} pr={1} id="alert-dialog-description">
-                    Select Start and End time for the
-                    Timeline: {schedules.find(s => s.start === schedule)?.start + " - " + schedules.find(s => s.start === schedule)?.end}
+                    {t("editScheduleSubtitle")}
+                    {schedules.find(s => s.start === schedule)?.start + " - " + schedules.find(s => s.start === schedule)?.end}
                 </DialogContentText>
-                <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"hu"}>
+                <LocalizationProvider dateAdapter={AdapterDayjs} localeText={localeText} adapterLocale={"hu"}>
                     <MobileTimePicker
                         sx={{
                             width: {xs: "70%", sm: "30%"},
@@ -285,7 +298,7 @@ const ScheduleModifyModal = ({open, setOpen, kioskName}) => {
                             mb: {xs: 2, sm: "auto"},
                             mr: {xs: "auto", sm: 2}
                         }}
-                        label={"Start Time"}
+                        label={t('startTime')}
                         slotProps={{
                             toolbar: {
                                 sx: {
@@ -302,7 +315,7 @@ const ScheduleModifyModal = ({open, setOpen, kioskName}) => {
                 <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"hu"}>
                     <MobileTimePicker
                         sx={{width: {xs: "70%", sm: "30%"}, m: "auto"}}
-                        label={"End Time"}
+                        label={t('endTime')}
                         slotProps={{
                             toolbar: {
                                 sx: {
@@ -317,10 +330,10 @@ const ScheduleModifyModal = ({open, setOpen, kioskName}) => {
                 </LocalizationProvider>
             </DialogContent>
             <DialogActions>
-                <Button sx={{}} onClick={handleCloseDialog}>Cancel</Button>
+                <Button sx={{}} onClick={handleCloseDialog}>{t('cancel')}</Button>
                 <Button sx={{backgroundColor: theme.palette.error.main, color: theme.palette.error.contrastText}}
-                        onClick={handleDelete}>Delete schedule</Button>
-                <Button sx={{}} onClick={handleEdit} autoFocus>Modify Schedule</Button>
+                        onClick={handleDelete}>{t('delete')}</Button>
+                <Button sx={{}} onClick={handleEdit} autoFocus>{t('modify')}</Button>
             </DialogActions>
         </Dialog>
     )

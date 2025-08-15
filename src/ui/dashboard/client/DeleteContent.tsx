@@ -9,8 +9,9 @@ import CardHeader from "@mui/material/CardHeader";
 import Button from "@mui/material/Button";
 import {useWebSocketContext} from "../../../websocket/WebSocketContext.tsx";
 import {useMediaQuery} from "@mui/material";
+import {TFunction} from "i18next";
 
-const BoxItem = ({clientId,item,changeTime, active, onClick}) => {
+const BoxItem = ({clientId, item, changeTime, active, onClick}) => {
 
     return (
         <Grid
@@ -25,15 +26,16 @@ const BoxItem = ({clientId,item,changeTime, active, onClick}) => {
         >
             {
                 item.includes(".mp4") ?
-                <video src={`/displays/${clientId}/${changeTime}/${item}`} height={"100%"} width={"100%"} controls/> :
-                <img src={`/displays/${clientId}/${changeTime}/${item}`} height={"100%"} width={"100%"}/>
+                    <video src={`/displays/${clientId}/${changeTime}/${item}`} height={"100%"} width={"100%"}
+                           controls/> :
+                    <img src={`/displays/${clientId}/${changeTime}/${item}`} height={"100%"} width={"100%"}/>
             }
         </Grid>
     )
 }
 
 
-const MediaBox = ({clientId, active, changeTime, setActive, items, setItems, del = 0}) => {
+const MediaBox = ({clientId, active, changeTime, setActive, items, setItems, del = 0, t}) => {
     // @ts-ignore
     const {deleteFiles} = useWebSocketContext();
 
@@ -46,7 +48,7 @@ const MediaBox = ({clientId, active, changeTime, setActive, items, setItems, del
         if (items.length != 0) {
             // console.log(jsonToSend);
             setItems([]);
-            deleteFiles(clientId,changeTime,items);
+            deleteFiles(clientId, changeTime, items);
         }
     }
 
@@ -62,20 +64,21 @@ const MediaBox = ({clientId, active, changeTime, setActive, items, setItems, del
     const DeleteTitle = () => {
         return (
             <Box display={"flex"}>
-                <Typography fontSize={"1.5rem"}>Files To Delete</Typography>
-                <Button sx={{marginLeft:"auto"}} onClick={HandleDelete}>Delete Files</Button>
+                <Typography fontSize={"1.5rem"}>{t('deleteModal.filesToDelete')}</Typography>
+                <Button sx={{marginLeft: "auto"}} onClick={HandleDelete}>{t('deleteModal.deleteFiles')}</Button>
             </Box>
         )
     }
 
     return (
-        <Card sx={{width:{xs:"100%",md:"50%"},height: "100%"}}>
-            <CardHeader title={del == 0 ? "Files To Remain" : DeleteTitle()} sx={{height: "15%"}}></CardHeader>
-            <CardContent sx={{p:0,m:2,height:"85%", overflow:"scroll"}}>
+        <Card sx={{width: {xs: "100%", md: "50%"}, height: "100%"}}>
+            <CardHeader title={del == 0 ? t('deleteModal.filesToRemain') : DeleteTitle()} sx={{height: "15%"}}></CardHeader>
+            <CardContent sx={{p: 0, m: 2, height: "85%", overflow: "scroll"}}>
                 <Grid container spacing={1}>
                     {items.map((item, index) => {
                         return (
-                            <BoxItem changeTime={changeTimeDir} clientId={clientId} key={index} item={item} onClick={() => setItemActive(index)}
+                            <BoxItem changeTime={changeTimeDir} clientId={clientId} key={index} item={item}
+                                     onClick={() => setItemActive(index)}
                                      active={active.includes(index)}></BoxItem>
                         )
                     })}
@@ -85,7 +88,12 @@ const MediaBox = ({clientId, active, changeTime, setActive, items, setItems, del
     )
 }
 
-const DeleteContent = ({fileNames, changeTime, clientId}) => {
+const DeleteContent = ({fileNames, changeTime, clientId, t}: {
+    fileNames?: string[],
+    changeTime: string,
+    clientId: string,
+    t: TFunction
+}) => {
     const [currentItems, setCurrentItems] = useState(fileNames);
     const [deleteItems, setDeleteItems] = useState([]);
     const [currentActive, setCurrentActive] = useState<number[]>([]);
@@ -139,26 +147,36 @@ const DeleteContent = ({fileNames, changeTime, clientId}) => {
     }
 
     return (
-        <Box sx={{display: "flex", gap: 1, flexDirection: {xs:"column", md:"row"}, height:'100%', justifyContent: "center", alignItems: "center"}}>
-            <MediaBox clientId={clientId} changeTime={changeTime} key={"current"} active={currentActive} setItems={setCurrentItems} setActive={setCurrentActive}
-                      items={currentItems}></MediaBox>
-            <Grid container height={"50%"} gap={2} spacing={0} sx={{justifyContent: "center", alignItems: "center"}} width={{xs:"100%",md:"9%",lg:"7%", xl:"5%"}}>
-                <Grid size={{xs:2, md:12}}>
+        <Box sx={{
+            display: "flex",
+            gap: 1,
+            flexDirection: {xs: "column", md: "row"},
+            height: '100%',
+            justifyContent: "center",
+            alignItems: "center"
+        }}>
+            <MediaBox clientId={clientId} changeTime={changeTime} key={"current"} active={currentActive}
+                      setItems={setCurrentItems} setActive={setCurrentActive}
+                      items={currentItems} t={t}></MediaBox>
+            <Grid container height={"50%"} gap={2} spacing={0} sx={{justifyContent: "center", alignItems: "center"}}
+                  width={{xs: "100%", md: "9%", lg: "7%", xl: "5%"}}>
+                <Grid size={{xs: 2, md: 12}}>
                     <Button fullWidth onClick={() => MoveItems("current", true)}>{isXs ? "∧∧" : "<<"}</Button>
                 </Grid>
-                <Grid size={{xs:2, md:12}}>
+                <Grid size={{xs: 2, md: 12}}>
                     <Button fullWidth onClick={() => MoveItems("current", false)}>{isXs ? "∧" : "<"}</Button>
                 </Grid>
-                <Grid size={{xs:2, md:12}}>
+                <Grid size={{xs: 2, md: 12}}>
                     <Button fullWidth onClick={() => MoveItems("delete", false)}>{isXs ? "∨" : ">"}</Button>
                 </Grid>
-                <Grid size={{xs:2, md:12}}>
+                <Grid size={{xs: 2, md: 12}}>
                     <Button fullWidth onClick={() => MoveItems("delete", true)}>{isXs ? "∨∨" : ">>"}</Button>
                 </Grid>
 
             </Grid>
-            <MediaBox clientId={clientId} changeTime={changeTime} key={"delete"} del={1} active={deleteActive} setItems={setDeleteItems} setActive={setDeleteActive}
-                      items={deleteItems}></MediaBox>
+            <MediaBox clientId={clientId} changeTime={changeTime} key={"delete"} del={1} active={deleteActive}
+                      setItems={setDeleteItems} setActive={setDeleteActive}
+                      items={deleteItems} t={t}></MediaBox>
         </Box>
     )
 }

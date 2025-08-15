@@ -1,0 +1,12 @@
+{
+  "id": "ID",
+  "username": "Felhasználónév",
+  "email": "Email",
+  "password": "Jelszó",
+  "actions": "Műveletek",
+  "edit": "Módosítás",
+  "delete": "Törlés",
+  "save": "Mentés",
+  "cancel": "Mégse",
+  "addAccount": "Fiók hozzáadása"
+}

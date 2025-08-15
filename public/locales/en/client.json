@@ -1,0 +1,57 @@
+{
+  "currentPlaying": {
+    "preview": "Preview: ",
+    "noCurrentPlaying": "No content currently shown.",
+    "unknownType": "Unknown media type"
+  },
+  "speedDialMenu": {
+    "contentManagement": "Content Management",
+    "displayConfiguration": "Display Configuration"
+  },
+  "contentModal": {
+    "selectFilesToDelete": "Select files to delete",
+    "selectFilesToUpload": "Select files to upload",
+    "selectFileOrder": "Select file order",
+    "images": "Images",
+    "video": "Video"
+  },
+  "deleteModal": {
+    "filesToRemain": "Files To Remain",
+    "filesToDelete": "Files To Delete",
+    "deleteFiles": "Delete Files"
+  },
+  "orderModal": {
+    "changeImageOrder": "Change Image Order",
+    "saveOrder": "Save Order",
+    "MoveUp": "Move Up",
+    "MoveDown": "Move Down"
+  },
+  "uploadModal": {
+    "dragAndDropVideo": "Drag and drop video file here or click to select file",
+    "dragAndDropImages": "Drag and drop image files here or click to select files",
+    "uploading": "Uploading...",
+    "uploadFiles": "Upload Files",
+    "feedback": {
+      "noFilesSelected": "No files selected.",
+      "filesUploaded": "Files uploaded successfully.",
+        "fileUploadError": "Error uploading file: "
+    }
+  },
+  "currentConfiguration": {
+    "title": "Content Configuration",
+    "subtitle": "Configure how the Images are displayed.",
+    "transitionStyle": "Transition Style",
+    "slide": "Slide",
+    "slicer": "Slicer",
+    "shutters": "Shutters",
+    "transitionDuration": "Transition Duration",
+    "imageFit": "Image Fit",
+    "cover": "Cover",
+    "contain": "Contain",
+    "fill": "Fill",
+    "none": "None",
+    "scaleDown": "Scale Down",
+    "imageInterval": "Image Interval",
+    "saveConfiguration": "Save Configuration"
+  }
+}
